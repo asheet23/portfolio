@@ -21,7 +21,7 @@ jobs:
           files: docs
           fail_on_error: false
       - name: Update dev search index (pull requests)
-        if: github.event_name == 'pull_request' && secrets.ALGOLIA_APP_ID != ''
+        if: github.event_name == 'pull_request' && env.ALGOLIA_APP_ID != ''
         run: npm run search:dev
         env:
           ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
