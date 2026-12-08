@@ -1,0 +1,145 @@
+openapi: 3.0.3
+info:
+  title: Trip Planner API
+  version: 2.0.0
+  description: |
+    A fictional API for planning motorcycle trips with altitude awareness.
+    This API is sample content for a documentation portfolio and does not exist.
+servers:
+  - url: https://api.example.com/v2
+security:
+  - ApiKeyAuth: []
+paths:
+  /trips:
+    get:
+      summary: List trips
+      operationId: listTrips
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+          description: Maximum number of trips to return.
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: Cursor returned as next_cursor in a previous response.
+      responses:
+        '200':
+          description: A page of trips.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TripList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      summary: Create a trip
+      operationId: createTrip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TripInput' }
+      responses:
+        '201':
+          description: The created trip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Trip' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /trips/{tripId}:
+    get:
+      summary: Get a trip
+      operationId: getTrip
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      responses:
+        '200':
+          description: The trip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Trip' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /trips/{tripId}/altitude-profile:
+    get:
+      summary: Get the altitude profile of a trip
+      description: Returns the sleeping altitude for each night and flags nights that rise too quickly.
+      operationId: getAltitudeProfile
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+      responses:
+        '200':
+          description: The altitude profile.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AltitudeProfile' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    TripId:
+      name: tripId
+      in: path
+      required: true
+      schema: { type: string }
+      description: The unique ID of the trip.
+  schemas:
+    TripInput:
+      type: object
+      required: [name, stops]
+      properties:
+        name: { type: string, example: Spiti loop }
+        stops:
+          type: array
+          items: { $ref: '#/components/schemas/Stop' }
+    Stop:
+      type: object
+      required: [name, elevation_m]
+      properties:
+        name: { type: string, example: Kaza }
+        elevation_m: { type: integer, description: Sleeping altitude in metres., example: 3800 }
+    Trip:
+      allOf:
+        - $ref: '#/components/schemas/TripInput'
+        - type: object
+          properties:
+            id: { type: string, example: trip_8f2a }
+            created_at: { type: string, format: date-time }
+    TripList:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Trip' }
+        next_cursor: { type: string, nullable: true }
+    AltitudeProfile:
+      type: object
+      properties:
+        trip_id: { type: string }
+        nights:
+          type: array
+          items:
+            type: object
+            properties:
+              stop: { type: string }
+              elevation_m: { type: integer }
+              gain_m: { type: integer }
+              warning: { type: boolean, description: True if the gain exceeds the recommended limit. }
+    Error:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+  responses:
+    BadRequest:
+      description: The request is invalid.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthorized:
+      description: The API key is missing or invalid.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: The trip does not exist.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
