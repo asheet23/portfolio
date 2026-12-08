@@ -1,9 +1,0 @@
-extends: existence
-message: "Avoid '%s'. State the fact directly."
-level: suggestion
-ignorecase: true
-tokens:
-  - simply
-  - just
-  - easily
-  - obviously
