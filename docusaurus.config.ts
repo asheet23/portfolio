@@ -1,17 +1,20 @@
 import type { Config } from '@docusaurus/types';
 
-// TODO: replace YOUR-GITHUB-USERNAME and the repo name before deploying.
-const GITHUB_USER = 'YOUR-GITHUB-USERNAME';
-const REPO = 'docs-portfolio';
+const GITHUB_USER = 'asheet23';
+const REPO = 'portfolio';
 
 const config: Config = {
   title: 'Asheet Jena | Documentation Portfolio',
   tagline: 'Developer documentation, API references, and docs-as-code tooling',
   favicon: 'img/favicon.svg',
+
   url: `https://${GITHUB_USER}.github.io`,
   baseUrl: `/${REPO}/`,
+
   organizationName: GITHUB_USER,
   projectName: REPO,
+  deploymentBranch: 'gh-pages',
+
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
@@ -43,7 +46,7 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
-      copyright: `Sample documentation by Asheet Jena. Content is for portfolio demonstration only.`,
+      copyright: 'Sample documentation by Asheet Jena. Content is for portfolio demonstration only.',
     },
     prism: { additionalLanguages: ['bash', 'yaml', 'json'] },
   },
