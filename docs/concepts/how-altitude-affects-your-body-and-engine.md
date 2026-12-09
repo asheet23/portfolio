@@ -1,7 +1,7 @@
 ---
 id: how-altitude-affects-your-body-and-engine
 title: How altitude affects your body and engine
-description: Explains why air pressure, oxygen, and temperature change at altitude, and what that means for riders and motorcycles.
+description: Explains how lower air pressure at altitude affects the body and a motorcycle engine, and what that means for riders.
 ---
 
 # How altitude affects your body and engine
@@ -16,12 +16,12 @@ If you climb faster than your body can adjust, you can develop **acute mountain 
 
 ## What happens to the engine
 
-An internal combustion engine needs air and fuel in the right ratio. At altitude, each intake stroke draws in less air, so the engine can burn less fuel and makes less power. As a common rule of thumb, a naturally aspirated engine loses roughly 10 percent of its power for every 1,000 m of altitude gain. At 4,000 m, it may produce around 60 percent of its sea-level power. Exact figures vary by engine.
+An internal combustion engine needs air and fuel in the right ratio. At altitude, each intake stroke draws in less air, so the engine can burn less fuel and make less power. As a common rule of thumb, a naturally aspirated engine loses roughly 10 percent of its power for every 1,000 m of altitude gain. At 4,000 m, it may produce around 60 percent of its sea-level power. Exact figures vary by engine.
 
 | Engine type | What it does as air thins |
 | --- | --- |
 | Carburetor | Does not sense air density, so the mixture becomes richer. It may run poorly unless rejetted. |
-| Fuel injection | Uses sensors to adjust the mixture. It runs more smoothly but still loses power. |
+| Fuel injection | Uses sensors to adjust the mixture. It runs more smoothly but still loses power, and idling can become unstable at the highest passes. |
 
 ## What this means for riders
 

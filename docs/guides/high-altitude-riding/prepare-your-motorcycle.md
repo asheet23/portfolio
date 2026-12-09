@@ -24,8 +24,8 @@ Thin air, cold, and rough roads put extra load on the motorcycle. Service it bef
 
 ## Understand how your engine type behaves
 
-- Carburetor engines: run richer as the air thins, which can cause poor running and loss of power. Some riders adjust the jetting. Ask a mechanic familiar with your model.
-- Fuel-injected engines: adjust the mixture automatically using sensors, but still lose power at altitude.
+- Carburetor engines run richer as the air thins, which can cause poor running and loss of power. Some riders adjust the jetting. Ask a mechanic familiar with your model.
+- Fuel-injected engines adjust the mixture automatically using sensors, but still lose power at altitude.
 
 :::info
 In both cases, expect less power as you climb. See [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
@@ -37,12 +37,12 @@ In both cases, expect less power as you climb. See [How altitude affects your bo
 | --- | --- |
 | Tools | Basic toolkit, tire levers, puncture repair kit, tire pump or compressor, spare levers, spare fuses |
 | Spares | Clutch and throttle cables, spare tube if your tires use one, chain link, zip ties, insulating tape |
-| Recovery | Tow strap, small shovel or folding tool, torch or headlamp |
+| Recovery | Tow strap, small shovel or folding tool, flashlight or headlamp |
 | Rider | Layered clothing, waterproofs, warm gloves, sunglasses or tinted visor, sunscreen |
 | Safety | First aid kit, emergency contacts, offline maps, power bank |
 
 :::note Rider's note
-[Add your motorcycle model, modifications, and any items you learned to carry from your own trips.]
+On my trip to Leh on a 2022 Suzuki V-Strom SX, the bike had not been serviced since my earlier Manali ride. At the highest passes it started normally but stalled at idle, and I had to keep the throttle up to keep it running. It ran normally again at lower altitude. Service the motorcycle before a trip, not after.
 :::
 
 ## Result

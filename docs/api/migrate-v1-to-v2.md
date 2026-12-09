@@ -33,7 +33,7 @@ Replace `page` and `per_page` with `cursor` and `limit`. Read `next_cursor` from
 
 ## Step 4: Rename the elevation field
 
-Change `elevation` to `elevation_m` in requests and responses. The value is always in metres.
+Change `elevation` to `elevation_m` in requests and responses. The value is always in meters.
 
 ## Step 5: Check your integration
 

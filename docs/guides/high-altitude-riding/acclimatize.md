@@ -10,7 +10,7 @@ description: Reduce your risk of acute mountain sickness with a gradual ascent, 
 
 ## Before you begin
 
-- You have a day-by-day plan from [Plan your trip](plan-your-trip.md).
+- You have a day-by-day plan from [Plan your trip](plan-your-trip.mdx).
 - You have talked to a doctor about your health and any medicines.
 
 ## Ascend gradually

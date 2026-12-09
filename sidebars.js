@@ -27,6 +27,11 @@ const sidebars = {
       link: { type: 'doc', id: 'api/index' },
       items: ['api/authentication', 'api/reference', 'api/release-notes', 'api/migrate-v1-to-v2'],
     },
+    {
+      type: 'category',
+      label: 'Case studies',
+      items: ['case-studies/consolidate-getting-started'],
+    },
     'reference/glossary',
     'reference/tooling',
   ],

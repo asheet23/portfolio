@@ -24,7 +24,6 @@ Thin air, cold, and unpredictable surfaces change how you should ride. Ride at a
 1. Use a lower gear earlier than you would at sea level. The engine has less power in reserve.
 2. Keep the engine in its power band on climbs, and avoid lugging it in a high gear.
 3. Allow more distance for overtaking.
-4. Let the engine idle briefly before switching it off after a hard climb.
 
 ## Manage cold and sun
 
