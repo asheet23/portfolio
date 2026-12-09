@@ -42,7 +42,7 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          editUrl: `https://github.com/${GITHUB_USER}/${REPO}/edit/main/`,
+          // editUrl: `https://github.com/${GITHUB_USER}/${REPO}/edit/main/`,
         },
         blog: false,
         theme: { customCss: './src/css/custom.css' },
