@@ -15,9 +15,13 @@ export function listMarkdown(dir = DOCS_DIR) {
   return out.sort();
 }
 
+/** Convert a path to forward slashes so comparisons work on Windows and Linux. */
+export const posix = (p) => p.split(sep).join('/');
+
 /** Split a markdown file into front matter (simple key: value) and body. */
 export function parseFile(path) {
-  const raw = readFileSync(path, 'utf8');
+  // Normalize Windows line endings so front matter parsing works on any OS.
+  const raw = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
   const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   const meta = {};
   let body = raw;
@@ -34,7 +38,7 @@ export function parseFile(path) {
 /** Build the site-relative URL for a docs file (docs are served from the site root). */
 export function urlFor(path, meta) {
   if (meta.slug) return meta.slug.startsWith('/') ? meta.slug : `/${meta.slug}`;
-  const rel = relative(DOCS_DIR, path).split(sep).join('/').replace(/\.mdx?$/, '');
+  const rel = posix(relative(DOCS_DIR, path)).replace(/\.mdx?$/, '');
   if (rel.endsWith('/index')) return `/${rel.slice(0, -'/index'.length)}`;
   return `/${rel}`;
 }

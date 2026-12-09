@@ -4,9 +4,11 @@ title: API reference
 description: Endpoint reference for the Trip Planner API v2, including parameters, request bodies, and responses.
 ---
 
+import StaticLink from '@site/src/components/StaticLink';
+
 # API reference
 
-The full machine-readable definition is in the [OpenAPI file](pathname:///openapi/trip-planner.yaml).
+The full machine-readable definition is in the <StaticLink path="/openapi/trip-planner.yaml">OpenAPI file</StaticLink>.
 
 All endpoints use the base URL `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](authentication.md).
 
@@ -46,7 +48,20 @@ A **stop** has these fields:
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | string | Yes | Name of the stop. |
-| `elevation_m` | integer | Yes | Sleeping altitude in metres. |
+| `elevation_m` | integer | Yes | Sleeping altitude in meters. |
+| `notes` | string | No | A free-text note about the stop. Added in v1.4.0. |
+
+**Example request**
+
+```json
+{
+  "name": "Spiti loop",
+  "stops": [
+    { "name": "Kalpa", "elevation_m": 2670 },
+    { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+  ]
+}
+```
 
 **Responses:** `201` returns the created trip. `400` means the request is invalid.
 
@@ -81,6 +96,10 @@ Returns the sleeping altitude for each night and flags nights where the gain is 
 ## Errors
 
 All errors return a JSON body with a `code` and a `message`.
+
+```json
+{ "code": "missing_api_key", "message": "The X-API-Key header is required." }
+```
 
 | Status | Meaning |
 | --- | --- |

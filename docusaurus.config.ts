@@ -1,7 +1,23 @@
+import 'dotenv/config';
 import type { Config } from '@docusaurus/types';
 
 const GITHUB_USER = 'asheet23';
 const REPO = 'portfolio';
+
+// Search is enabled only when the Algolia app ID and a search-only key are set (see .env.example).
+// Production builds use the _prod index. Local development (npm start) uses the _dev index.
+const { ALGOLIA_APP_ID, ALGOLIA_SEARCH_KEY, ALGOLIA_INDEX_PREFIX = 'docs_portfolio' } = process.env;
+const algolia =
+  ALGOLIA_APP_ID && ALGOLIA_SEARCH_KEY
+    ? {
+        algolia: {
+          appId: ALGOLIA_APP_ID,
+          apiKey: ALGOLIA_SEARCH_KEY,
+          indexName: `${ALGOLIA_INDEX_PREFIX}_${process.env.NODE_ENV === 'production' ? 'prod' : 'dev'}`,
+          contextualSearch: false,
+        },
+      }
+    : {};
 
 const config: Config = {
   title: 'Asheet Jena | Documentation Portfolio',
@@ -49,6 +65,7 @@ const config: Config = {
       copyright: 'Sample documentation by Asheet Jena. Content is for portfolio demonstration only.',
     },
     prism: { additionalLanguages: ['bash', 'yaml', 'json'] },
+    ...algolia,
   },
 };
 

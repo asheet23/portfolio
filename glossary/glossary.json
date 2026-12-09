@@ -37,6 +37,6 @@
   },
   {
     "term": "stop",
-    "definition": "In the Trip Planner API, an overnight location on a trip, with a name and a sleeping altitude in metres."
+    "definition": "In the Trip Planner API, an overnight location on a trip, with a name and a sleeping altitude in meters."
   }
 ]

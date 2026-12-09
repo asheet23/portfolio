@@ -15,7 +15,7 @@ description: Release notes for the Trip Planner API.
 - The API key must now be sent in the `X-API-Key` header. The `api_key` query parameter is no longer accepted.
 - The `/routes` endpoints are renamed to `/trips`.
 - Pagination now uses `cursor` and `next_cursor` instead of `page` and `per_page`.
-- The `elevation` field is renamed `elevation_m` and always uses metres.
+- The `elevation` field is renamed `elevation_m` and always uses meters.
 
 ### New
 

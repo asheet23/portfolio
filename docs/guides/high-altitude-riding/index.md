@@ -21,7 +21,7 @@ Riders with basic experience of touring who are planning their first trip to hig
 
 Follow the topics in order. Each topic is a task with prerequisites, steps, and a result you can check.
 
-1. [Plan your trip](plan-your-trip.md): Choose a route and build in buffer days.
+1. [Plan your trip](plan-your-trip.mdx): Choose a route and build in buffer days.
 2. [Acclimatize](acclimatize.md): Reduce your risk of **acute mountain sickness**.
 3. [Prepare your motorcycle](prepare-your-motorcycle.md): Check the bike and pack the right kit.
 4. [Ride at altitude](ride-at-altitude.md): Adjust your riding to thin air, cold, and rough roads.
@@ -30,5 +30,5 @@ Follow the topics in order. Each topic is a task with prerequisites, steps, and 
 To understand why the guidance is what it is, read [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
 
 :::note Rider's note
-[Add 2-3 sentences of your own high-altitude riding experience here: routes, bike, season.]
+I wrote this guide from my own experience riding a 2022 Suzuki V-Strom SX over Baralacha La, Sinku La, and Umling La, combined with widely published guidance on acclimatization.
 :::

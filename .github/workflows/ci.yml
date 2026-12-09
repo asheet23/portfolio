@@ -7,6 +7,11 @@ on:
 jobs:
   build-and-lint:
     runs-on: ubuntu-latest
+    # Job-level env so the "if" condition below can check whether the secrets exist.
+    # Secrets are not available to pull requests from forks, so those runs skip the search step.
+    env:
+      ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
+      ALGOLIA_SEARCH_KEY: ${{ secrets.ALGOLIA_SEARCH_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +29,5 @@ jobs:
         if: github.event_name == 'pull_request' && env.ALGOLIA_APP_ID != ''
         run: npm run search:dev
         env:
-          ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
           ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
           ALGOLIA_INDEX_PREFIX: docs_portfolio

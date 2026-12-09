@@ -43,6 +43,12 @@ https://api.example.com/v2
      }'
    ```
 
+   The response contains the new trip and its `id`:
+
+   ```json
+   { "id": "trip_8f2a", "name": "Spiti loop", "stops": [ ... ], "created_at": "2026-12-01T09:30:00Z" }
+   ```
+
 3. Get the altitude profile for the trip using the returned `id`:
 
    ```bash
@@ -52,6 +58,6 @@ https://api.example.com/v2
 
 ## Next steps
 
-- [API reference](reference.md)
+- [API reference](reference.mdx)
 - [Release notes](release-notes.md)
 - [Migrate from v1 to v2](migrate-v1-to-v2.md)

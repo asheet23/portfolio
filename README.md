@@ -1,6 +1,6 @@
 # Documentation Portfolio
 
-A documentation portfolio by [Asheet Jena](https://in.linkedin.com/in/asheetjenaofficial), built with Docusaurus v3 and TypeScript.
+A documentation portfolio by [Asheet Jena](https://in.linkedin.com/in/asheetjenaofficial), built with Docusaurus v3, TypeScript, MDX, and React.
 
 **Live site:** [https://asheet23.github.io/portfolio/](https://asheet23.github.io/portfolio/)
 
@@ -13,7 +13,9 @@ All content is original and written for this portfolio. It contains no employer 
 | `docs/guides/high-altitude-riding/` | A task-based guide for planning and riding a motorcycle at high altitude |
 | `docs/concepts/` | A concept page explaining how altitude affects the rider and the engine |
 | `docs/api/` and `static/openapi/` | A fictional Trip Planner API, including authentication, API reference, release notes, migration guide, and OpenAPI file |
+| `docs/case-studies/` | A before-and-after case study on consolidating onboarding pages |
 | `docs/reference/` | The generated glossary and a page describing the documentation tooling |
+| `src/components/` | React components used in MDX pages (an altitude checker and a base-URL-aware static link) |
 | `scripts/` | Glossary pipeline and Algolia indexing scripts (Node.js) |
 | `.vale.ini`, `styles/` | Vale linting configuration and custom rules |
 | `.github/workflows/` | GitHub Actions workflows for CI and deployment |
@@ -56,9 +58,11 @@ npm run glossary:merge     # Add new terms to glossary/glossary.json
 npm run glossary:build     # Regenerate docs/reference/glossary.md
 ```
 
-## Search indexing (Algolia)
+## Search (Algolia)
 
-1. Copy `.env.example` to `.env` and add your Algolia application ID and admin API key.
+The search box and the indexing script use two separate Algolia indexes: `<prefix>_dev` for local work and `<prefix>_prod` for the deployed site.
+
+1. Create an Algolia application. Copy `.env.example` to `.env` and add the application ID, the admin API key (for the indexing script), and a search-only API key (for the site).
 2. Run a dry run to inspect the records:
 
    ```bash
@@ -72,7 +76,9 @@ npm run glossary:build     # Regenerate docs/reference/glossary.md
    npm run search:prod
    ```
 
-Keep API keys in environment variables or GitHub Actions secrets. Do not commit `.env` or credentials to the repository.
+4. Rebuild the site. When `ALGOLIA_APP_ID` and `ALGOLIA_SEARCH_KEY` are set, the search box appears in the navbar. Production builds query the `_prod` index and local builds query the `_dev` index.
+
+Keep the admin key in `.env` or GitHub Actions secrets only. Do not commit `.env` or credentials to the repository.
 
 ## Lint the documentation
 
@@ -91,8 +97,8 @@ The portfolio is hosted on GitHub Pages:
 
 The repository uses two GitHub Actions workflows:
 
-- **CI (`ci.yml`):** Runs on pull requests and pushes to `main`. It builds the website and lints the documentation using Vale.
-- **Deploy (`deploy.yml`):** Runs on pushes to `main`. It builds the production website, optionally updates the Algolia production search index, and publishes the generated files to the `gh-pages` branch.
+- **CI (`ci.yml`):** Runs on pull requests and pushes to `main`. It builds the website and lints the documentation using Vale. On pull requests, it also updates the dev search index when the Algolia secrets exist.
+- **Deploy (`deploy.yml`):** Runs on pushes to `main`. It builds the production website, updates the Algolia production index when the secrets exist, and publishes the generated files to the `gh-pages` branch.
 
 To publish changes:
 
@@ -103,7 +109,7 @@ To publish changes:
 
 GitHub Pages must be configured to deploy from the `gh-pages` branch, using the root (`/`) directory. The repository must be public when using GitHub Free.
 
-**Optional:** Add `ALGOLIA_APP_ID` and `ALGOLIA_ADMIN_KEY` as GitHub Actions repository secrets to enable search indexing in CI and production deployment.
+**Optional search setup:** add these as GitHub Actions repository secrets: `ALGOLIA_APP_ID`, `ALGOLIA_ADMIN_KEY`, and `ALGOLIA_SEARCH_KEY`.
 
 ## Professional work samples
 

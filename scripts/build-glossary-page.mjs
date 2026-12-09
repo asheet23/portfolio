@@ -25,8 +25,9 @@ md += letters.map((l) => `[${l}](#letter-${l.toLowerCase()})`).join(' | ') + '\n
 for (const letter of letters) {
   md += `## ${letter} {#letter-${letter.toLowerCase()}}\n\n`;
   for (const e of entries.filter((x) => letterOf(x.term) === letter)) {
-    md += `**${e.term}**\n: ${e.definition}\n\n`;
+    md += `- **${e.term}**: ${e.definition}\n`;
   }
+  md += '\n';
 }
 
 writeFileSync('docs/reference/glossary.md', md.trimEnd() + '\n');

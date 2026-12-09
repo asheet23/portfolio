@@ -12,12 +12,19 @@ This site is built with docs-as-code practices: content is Markdown in Git, and 
 
 | Area | Tool |
 | --- | --- |
-| Static site generator | Docusaurus v3 with MDX |
+| Static site generator | Docusaurus v3, TypeScript, MDX, and React components |
 | Version control | Git and GitHub, with pull requests |
 | Linting | Vale, using the Microsoft style package and custom rules |
 | Search | Algolia, with separate dev and production indexes |
 | CI/CD | GitHub Actions |
 | Glossary | Node.js scripts that extract, merge, and render terms |
+
+## MDX and React components
+
+Some pages are MDX files (`.mdx`) that embed React components:
+
+- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too quickly.
+- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](../api/reference.mdx).
 
 ## Glossary pipeline
 
@@ -40,13 +47,13 @@ npm run glossary:build
 
 ## Search indexing
 
-`scripts/algolia-index.mjs` converts each docs page into search records (one per heading) and uploads them to Algolia.
+`scripts/algolia-index.mjs` converts each docs page into search records (one per heading) in the DocSearch format and uploads them to Algolia. The site's search box reads the same index.
 
 - `npm run search:dry-run` writes `search-records.json` and uploads nothing.
 - `npm run search:dev` uploads to the `<prefix>_dev` index.
 - `npm run search:prod` uploads to the `<prefix>_prod` index.
 
-The script replaces the index atomically, so searches never see a half-built index. Credentials come from environment variables. See `.env.example`.
+The script replaces the index atomically, so searches never see a half-built index. Production builds search the `_prod` index, and local builds search the `_dev` index. Credentials come from environment variables. See `.env.example`.
 
 ## Linting
 
@@ -60,4 +67,4 @@ npm run lint:docs
 ## CI/CD
 
 - **Pull requests:** build the site, run Vale, and update the dev search index when credentials are available.
-- **Merge to main:** build the site, update the production search index, and deploy to GitHub Pages.
+- **Merge to main:** build the site, update the production search index, and publish the build to the `gh-pages` branch for GitHub Pages.

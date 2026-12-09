@@ -100,7 +100,8 @@ components:
       required: [name, elevation_m]
       properties:
         name: { type: string, example: Kaza }
-        elevation_m: { type: integer, description: Sleeping altitude in metres., example: 3800 }
+        elevation_m: { type: integer, description: Sleeping altitude in meters., example: 3800 }
+        notes: { type: string, description: A free-text note about the stop., example: Rest day here }
     Trip:
       allOf:
         - $ref: '#/components/schemas/TripInput'
