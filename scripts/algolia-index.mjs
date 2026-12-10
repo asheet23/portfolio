@@ -60,7 +60,8 @@ const cleanHeading = (h) =>
     .trim();
 
 const sectionLabel = (url) => {
-  const first = url.split('/').filter(Boolean)[0];
+  // URLs start with the /docs route base, so skip it to find the real section.
+  const first = url.split('/').filter(Boolean).filter((part, i) => !(i === 0 && part === 'docs'))[0];
   const labels = { guides: 'Guides', concepts: 'Concepts', api: 'Trip Planner API', reference: 'Reference' };
   return labels[first] || 'Documentation';
 };

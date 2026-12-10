@@ -8,6 +8,7 @@ const REPO = 'portfolio';
 
 const legacyDocRedirects = [
   ['/work-samples', '/docs/work-samples'],
+  ['/about', '/docs/about'],
   ['/guides/high-altitude-riding', '/docs/guides/high-altitude-riding'],
   ['/guides/high-altitude-riding/index', '/docs/guides/high-altitude-riding'],
   ['/guides/high-altitude-riding/plan-your-trip', '/docs/guides/high-altitude-riding/plan-your-trip'],
@@ -43,7 +44,7 @@ const algolia =
     : {};
 
 const config: Config = {
-  title: 'Asheet Jena | Documentation Portfolio',
+  title: 'Asheet Jena',
   tagline: 'Technical writing for developer documentation, API references, and docs-as-code.',
   favicon: 'img/favicon.svg',
 

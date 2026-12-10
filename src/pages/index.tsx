@@ -43,7 +43,7 @@ const capabilities = [
   'CI/CD workflows',
 ];
 
-export default function Home(): JSX.Element {
+export default function Home() {
   const linkedInMark = useBaseUrl('img/brands/linkedin.svg');
   const brandMarks = {
     buildninja: useBaseUrl('img/brands/buildninja-mark.svg'),
