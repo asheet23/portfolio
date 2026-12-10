@@ -143,21 +143,31 @@ const indexName = `${ALGOLIA_INDEX_PREFIX}_${envArg}`;
 await client.replaceAllObjects({ indexName, objects: records });
 console.log(`Uploaded ${records.length} records to index "${indexName}".`);
 
-// Settings are applied to the live index afterwards. They are the same on every run, so a slow
-// settings task on Algolia's side is reported as a warning and does not fail the job.
-const { taskID } = await client.setSettings({
-  indexName,
-  indexSettings: {
-    searchableAttributes: ['unordered(hierarchy.lvl1)', 'unordered(hierarchy.lvl2)', 'content'],
-    attributesToRetrieve: ['hierarchy', 'content', 'anchor', 'url', 'url_without_anchor', 'type'],
-    attributesToHighlight: ['hierarchy', 'content'],
-    attributesToSnippet: ['content:15'],
-    snippetEllipsisText: '…',
-  },
-});
-try {
-  await client.waitForTask({ indexName, taskID, maxRetries: 200 });
-  console.log('Index settings applied.');
-} catch (err) {
-  console.warn(`Settings task ${taskID} is still pending on Algolia's side. It usually completes on its own. ${err.message}`);
+// Settings only need to be sent when they differ from the live index. replaceAllObjects carries the
+// existing settings over to the new index, so on most runs there is nothing to change.
+const indexSettings = {
+  searchableAttributes: ['unordered(hierarchy.lvl1)', 'unordered(hierarchy.lvl2)', 'content'],
+  attributesToRetrieve: ['hierarchy', 'content', 'anchor', 'url', 'url_without_anchor', 'type'],
+  attributesToHighlight: ['hierarchy', 'content'],
+  attributesToSnippet: ['content:15'],
+  snippetEllipsisText: '…',
+};
+const current = await client.getSettings({ indexName });
+const changed = Object.keys(indexSettings).filter(
+  (key) => JSON.stringify(current[key]) !== JSON.stringify(indexSettings[key]),
+);
+
+if (changed.length === 0) {
+  console.log('Index settings are already up to date.');
+} else {
+  const { taskID } = await client.setSettings({ indexName, indexSettings });
+  console.log(`Sent updated settings (${changed.join(', ')}).`);
+  // Wait about a minute at most. If Algolia is slow, the settings still apply on their own,
+  // and the records are already live, so the job does not need to hang or fail.
+  try {
+    await client.waitForTask({ indexName, taskID, maxRetries: 15 });
+    console.log('Index settings applied.');
+  } catch {
+    console.warn(`Settings task ${taskID} is still pending on Algolia's side. It will finish on its own.`);
+  }
 }
