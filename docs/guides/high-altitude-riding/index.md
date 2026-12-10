@@ -2,7 +2,7 @@
 id: index
 title: High-altitude motorcycle riding guide
 sidebar_label: Overview
-description: A practical guide to planning, preparing for, and riding a motorcycle safely at high altitude.
+description: A practical guide to planning, preparing for, and riding a motorcycle at high altitude.
 ---
 
 # High-altitude motorcycle riding guide
@@ -10,7 +10,7 @@ description: A practical guide to planning, preparing for, and riding a motorcyc
 This guide helps you plan and ride a motorcycle trip above 3,000 m (about 10,000 ft). It covers the rider, the motorcycle, and the road.
 
 :::warning Not medical advice
-This is sample documentation written for a portfolio. It is not a substitute for medical advice. Talk to a doctor before a high-altitude trip, especially if you have a heart, lung, or blood condition, or are pregnant.
+This is sample documentation written for a portfolio. It isn't a substitute for medical advice. Talk to a doctor before a high-altitude trip, especially if you have a heart, lung, or blood condition, or are pregnant.
 :::
 
 ## Who this guide is for
@@ -27,7 +27,7 @@ Follow the topics in order. Each topic is a task with prerequisites, steps, and 
 4. [Ride at altitude](ride-at-altitude.md): Adjust your riding to thin air, cold, and rough roads.
 5. [Troubleshooting](troubleshooting.md): Diagnose common problems on the road.
 
-To understand why the guidance is what it is, read [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+To understand why, read [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
 
 :::note Rider's note
 I wrote this guide from my own experience riding a 2022 Suzuki V-Strom SX over Baralacha La, Sinku La, and Umling La, combined with widely published guidance on acclimatization.

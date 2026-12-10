@@ -6,7 +6,7 @@ description: Reduce your risk of acute mountain sickness with a gradual ascent, 
 
 # Acclimatize
 
-**Acclimatization** is your body's adjustment to lower oxygen levels. Gaining altitude too quickly is the main cause of **acute mountain sickness** (AMS).
+**Acclimatization** is your body's adjustment to lower oxygen levels. Gaining altitude too fast is the main cause of **acute mountain sickness** (AMS).
 
 ## Before you begin
 
@@ -25,10 +25,10 @@ You can ride over a high pass and sleep lower. What matters most is the altitude
 
 ## Look after your body
 
-1. Drink water regularly, even if you do not feel thirsty.
+1. Drink water often, even if you don't feel thirsty.
 2. Eat light, carbohydrate-rich meals.
 3. Avoid alcohol and sleeping pills at altitude.
-4. Do not ride when tired. Fatigue and altitude both reduce your reaction time.
+4. Don't ride when tired. Fatigue and altitude both reduce your reaction time.
 
 ## Recognize symptoms
 
@@ -37,12 +37,12 @@ Mild AMS usually shows as a headache with one or more of these: nausea, dizzines
 | Condition | Typical signs | What to do |
 | --- | --- | --- |
 | Mild AMS | Headache, nausea, tiredness | Stop climbing. Rest, drink water, and wait for symptoms to ease. |
-| Worsening AMS | Symptoms get worse or do not improve with rest | Descend. Do not ride higher. |
+| Worsening AMS | Symptoms get worse or don't improve with rest | Descend. Don't ride higher. |
 | **HACE** (swelling of the brain) | Confusion, loss of balance, severe headache | Descend immediately and get medical help. |
 | **HAPE** (fluid in the lungs) | Breathlessness at rest, persistent cough, chest tightness | Descend immediately and get medical help. |
 
 :::danger Emergency
-Confusion, loss of balance, or breathlessness at rest are medical emergencies. Descend and get medical help immediately. Do not ride if you are confused or unsteady. Ask someone else to drive you down.
+Confusion, loss of balance, or breathlessness at rest are medical emergencies. Descend and get medical help immediately. Don't ride if you're confused or unsteady. Ask someone else to drive you down.
 :::
 
 ## Medicines

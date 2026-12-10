@@ -18,16 +18,16 @@ curl https://api.example.com/v2/trips \
 ## Keep your key safe
 
 - Store the key in an environment variable or a secrets manager.
-- Do not commit the key to source control or include it in client-side code.
+- Don't commit the key to source control or include it in client-side code.
 - Rotate the key if you think it has been exposed.
 
 ## Authentication errors
 
 | Status | Code | Meaning | Fix |
 | --- | --- | --- | --- |
-| 401 | `missing_api_key` | The `X-API-Key` header is not present. | Add the header. |
+| 401 | `missing_api_key` | The `X-API-Key` header isn't present. | Add the header. |
 | 401 | `invalid_api_key` | The key is wrong or revoked. | Check the key and generate a new one if needed. |
 
 :::warning
-API v1 accepted the key as a query parameter. v2 does not. See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](migrate-v1-to-v2.md).
 :::

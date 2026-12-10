@@ -8,10 +8,10 @@ description: Overview of the fictional Trip Planner API, used in this portfolio 
 # Trip Planner API (sample)
 
 :::info Fictional API
-The Trip Planner API is invented for this portfolio. The endpoints, URLs, and keys do not exist. It demonstrates how I document REST APIs.
+The Trip Planner API is invented for this portfolio. The endpoints, URLs, and keys don't exist. It demonstrates how I document REST APIs.
 :::
 
-The Trip Planner API lets you create motorcycle trips and check whether your planned sleeping altitudes rise too quickly.
+The Trip Planner API lets you create motorcycle trips and check whether your planned sleeping altitudes rise too fast.
 
 ## What you can do
 

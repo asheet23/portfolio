@@ -16,12 +16,12 @@ If you climb faster than your body can adjust, you can develop **acute mountain 
 
 ## What happens to the engine
 
-An internal combustion engine needs air and fuel in the right ratio. At altitude, each intake stroke draws in less air, so the engine can burn less fuel and make less power. As a common rule of thumb, a naturally aspirated engine loses roughly 10 percent of its power for every 1,000 m of altitude gain. At 4,000 m, it may produce around 60 percent of its sea-level power. Exact figures vary by engine.
+An internal combustion engine needs air and fuel in the right ratio. At altitude, each intake stroke draws in less air, so the engine can burn less fuel and make less power. As a common rule of thumb, an engine without forced induction loses about 10 percent of its power for every 1,000 m of altitude gain. At 4,000 m, it may produce around 60 percent of its sea-level power. Exact figures vary by engine.
 
 | Engine type | What it does as air thins |
 | --- | --- |
-| Carburetor | Does not sense air density, so the mixture becomes richer. It may run poorly unless rejetted. |
-| Fuel injection | Uses sensors to adjust the mixture. It runs more smoothly but still loses power, and idling can become unstable at the highest passes. |
+| Carburetor | Doesn't sense air density, so the mixture becomes richer. It may run rough unless rejetted. |
+| Fuel injection | Uses sensors to adjust the mixture. It copes better with thin air but still loses power, and idling can become unstable at the highest passes. |
 
 ## What this means for riders
 

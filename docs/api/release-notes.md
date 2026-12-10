@@ -19,7 +19,7 @@ description: Release notes for the Trip Planner API.
 
 ### New
 
-- Added `GET /trips/{tripId}/altitude-profile`, which flags nights where the sleeping altitude rises too quickly.
+- Added `GET /trips/{tripId}/altitude-profile`, which flags nights where the sleeping altitude rises too fast.
 
 ### Fixed
 

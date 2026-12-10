@@ -33,10 +33,10 @@ Thin air, cold, and unpredictable surfaces change how you should ride. Ride at a
 
 ## Cross water and rough surfaces
 
-1. Stop and check the depth and the bottom of a stream before you cross. Walk it if it is safe to do so.
-2. Cross at a steady pace in a low gear. Do not stop in the middle.
-3. On loose gravel or ice, brake gently and use engine braking on descents.
-4. After a crossing, test your brakes by pressing them lightly as you ride.
+1. Stop and check the depth and the bottom of a stream before you cross. Walk it if it's safe to do so.
+2. Cross at a steady pace in a low gear. Don't stop in the middle.
+3. On loose gravel or ice, brake early and use engine braking on descents.
+4. After a crossing, test your brakes with a short press as you ride.
 
 ## Result
 
