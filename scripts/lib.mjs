@@ -35,10 +35,17 @@ export function parseFile(path) {
   return { meta, body };
 }
 
-/** Build the site-relative URL for a docs file (docs are served from the site root). */
+/** Build the site-relative URL for a docs file, including Docusaurus's /docs route base. */
 export function urlFor(path, meta) {
-  if (meta.slug) return meta.slug.startsWith('/') ? meta.slug : `/${meta.slug}`;
+  const withDocsBase = (route) => {
+    const normalized = route.startsWith('/') ? route : `/${route}`;
+    return normalized === '/docs' || normalized.startsWith('/docs/')
+      ? normalized
+      : `/docs${normalized}`;
+  };
+
+  if (meta.slug) return withDocsBase(meta.slug);
   const rel = posix(relative(DOCS_DIR, path)).replace(/\.mdx?$/, '');
-  if (rel.endsWith('/index')) return `/${rel.slice(0, -'/index'.length)}`;
-  return `/${rel}`;
+  if (rel.endsWith('/index')) return withDocsBase(`/${rel.slice(0, -'/index'.length)}`);
+  return withDocsBase(`/${rel}`);
 }

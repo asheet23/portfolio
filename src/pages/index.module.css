@@ -1,0 +1,422 @@
+.home {
+  --portfolio-ink: #182c2a;
+  --portfolio-muted: #5b6a66;
+  --portfolio-paper: #f7f7f2;
+  --portfolio-surface: #fff;
+  --portfolio-surface-soft: #e9efeb;
+  --portfolio-line: #d9e1dc;
+  --portfolio-accent: #28766d;
+  --portfolio-warm-accent: #d18b4d;
+  --portfolio-link: #1d625a;
+  --portfolio-link-hover: #123f3b;
+  --portfolio-button: #1d534e;
+  --portfolio-secondary-border: #1d534e;
+  --portfolio-button-hover: #123f3b;
+  --portfolio-secondary-hover: #e7eeea;
+  --portfolio-rule: #c9d5ce;
+  --portfolio-label: #53635e;
+  --portfolio-chip: #43534f;
+  --portfolio-note-ink: #1d3733;
+  --portfolio-card-type: #6c7975;
+  --portfolio-number: #b36e35;
+  --portfolio-disclosure: #72807a;
+  color: var(--portfolio-ink);
+  background: var(--portfolio-paper);
+}
+
+:global([data-theme='dark']) .home {
+  --portfolio-ink: #e8efeb;
+  --portfolio-muted: #b5c2bd;
+  --portfolio-paper: #111a18;
+  --portfolio-surface: #1b2724;
+  --portfolio-surface-soft: #22312d;
+  --portfolio-line: #344640;
+  --portfolio-accent: #85d8cb;
+  --portfolio-warm-accent: #e2aa73;
+  --portfolio-link: #86d7ca;
+  --portfolio-link-hover: #b5e8df;
+  --portfolio-button: #236d63;
+  --portfolio-secondary-border: #72c7ba;
+  --portfolio-button-hover: #2d8276;
+  --portfolio-secondary-hover: #263a35;
+  --portfolio-rule: #3a4b45;
+  --portfolio-label: #b7c5bf;
+  --portfolio-chip: #d0dbd6;
+  --portfolio-note-ink: #e5eee9;
+  --portfolio-card-type: #b2c0ba;
+  --portfolio-number: #e4ad78;
+  --portfolio-disclosure: #a4b2ac;
+}
+
+.hero,
+.work,
+.about,
+.disclosure {
+  width: min(100% - 3rem, 1160px);
+  margin-inline: auto;
+}
+
+.hero {
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.7fr);
+  align-items: center;
+  gap: 4rem;
+  padding-block: 5.5rem 5rem;
+}
+
+.heroCopy {
+  max-width: 710px;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--portfolio-accent);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--portfolio-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 1.5rem 0 0;
+  color: var(--portfolio-muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--portfolio-button);
+  border-radius: 3px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.primaryButton {
+  color: #fff;
+  background: var(--portfolio-button);
+}
+
+.primaryButton:hover {
+  color: #fff;
+  background: var(--portfolio-button-hover);
+  border-color: var(--portfolio-button-hover);
+  text-decoration: none;
+}
+
+.secondaryButton {
+  color: var(--portfolio-link);
+  border-color: var(--portfolio-secondary-border);
+  background: transparent;
+}
+
+.linkedInMark {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+.secondaryButton:hover {
+  color: var(--portfolio-link-hover);
+  background: var(--portfolio-secondary-hover);
+  text-decoration: none;
+}
+
+.capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilities li {
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 2px;
+  color: var(--portfolio-chip);
+  font-size: 0.79rem;
+}
+
+.heroNote {
+  position: relative;
+  padding: 2rem 1.65rem;
+  border-top: 3px solid var(--portfolio-warm-accent);
+  background: var(--portfolio-surface-soft);
+}
+
+.noteLabel,
+.noteMeta {
+  color: var(--portfolio-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heroNote p {
+  margin: 1.4rem 0 2rem;
+  color: var(--portfolio-note-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.7rem;
+  line-height: 1.35;
+}
+
+.noteRule {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: var(--portfolio-rule);
+}
+
+.noteMeta {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.work {
+  padding-block: 4.5rem 5rem;
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.sectionHeading h2,
+.about h2 {
+  margin: 0;
+  color: var(--portfolio-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.textLink {
+  display: inline-block;
+  color: var(--portfolio-link);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.textLink:hover {
+  color: var(--portfolio-link-hover);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  padding: 1.45rem;
+  border: 1px solid var(--portfolio-line);
+  background: var(--portfolio-surface);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 2.1rem;
+}
+
+.cardNumber {
+  color: var(--portfolio-number);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+}
+
+.cardType {
+  color: var(--portfolio-card-type);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 0 0 0.7rem;
+  color: var(--portfolio-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.card p {
+  margin: 0 0 1.5rem;
+  color: var(--portfolio-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.card a {
+  width: fit-content;
+  margin-top: auto;
+  color: var(--portfolio-link);
+  font-size: 0.87rem;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brandMark {
+  display: block;
+  width: auto;
+  height: 1.25rem;
+  flex: none;
+  object-fit: contain;
+}
+
+.buildNinjaMark {
+  filter: invert(0);
+}
+
+.kenzoAiMark {
+  width: 1.15rem;
+  height: 1.15rem;
+  filter: invert(0);
+}
+
+:global([data-theme='dark']) .buildNinjaMark {
+  filter: invert(1);
+}
+
+:global([data-theme='dark']) .kenzoAiMark {
+  filter: invert(1);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding-block: 4.5rem;
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.about h2 {
+  max-width: 480px;
+}
+
+.aboutCopy p {
+  margin: 0 0 1.3rem;
+  color: var(--portfolio-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.disclosure {
+  padding-bottom: 2.25rem;
+  color: var(--portfolio-disclosure);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    min-height: initial;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  .heroNote {
+    max-width: 460px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 230px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero,
+  .work,
+  .about,
+  .disclosure {
+    width: min(100% - 2rem, 1160px);
+  }
+
+  .hero {
+    padding-block: 3.25rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 13vw, 4rem);
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}
