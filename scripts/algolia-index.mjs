@@ -22,22 +22,42 @@ if (!['dev', 'prod'].includes(envArg)) {
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://asheet23.github.io').replace(/\/$/, '');
 const BASE_URL = (process.env.SITE_BASE_URL || '/portfolio').replace(/\/$/, '');
 
+// Remove fenced code blocks. Runs before the page is split, so "##" lines inside code are not read as headings.
+const removeCodeBlocks = (s) => s.replace(/^\s*(```|~~~)[\s\S]*?^\s*\1\s*$/gm, ' ');
+
 // Convert one markdown or MDX section into plain text for search.
 const strip = (s) =>
   s
     .replace(/^#\s.+$/gm, '') // top-level heading, already stored as the title
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '') // MDX comments
-    .replace(/^(import|export)\s.+$/gm, '') // MDX imports and exports
+    .replace(/^import\s[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm, '') // MDX imports, including multi-line ones
+    .replace(/^import\s+['"][^'"]+['"];?[ \t]*$/gm, '') // side-effect imports
+    .replace(/^export\s.+$/gm, '') // MDX exports
     .replace(/<[A-Z][^>]*\/>/g, ' ') // self-closing React components
     .replace(/<\/?[A-Za-z][^>]*>/g, ' ') // other tags
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/:::\w*[^\n]*/g, ' ')
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`>#|]/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ') // any code block left over
+    .replace(/:::\w*[^\n]*/g, ' ') // admonition markers
+    .replace(/^\s*\|?\s*:?-{3,}[-|: ]*$/gm, ' ') // table separator rows and horizontal rules
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // links and images: keep the text
+    .replace(/[*`>#|]/g, ' ') // markdown symbols; underscores are kept so identifiers like trip_id stay searchable
+    .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-const slugify = (h) => h.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
+const slugify = (h) =>
+  h
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // link text only
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+// Heading text as it appears on the page, without markdown symbols.
+const cleanHeading = (h) =>
+  h
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .trim();
 
 const sectionLabel = (url) => {
   const first = url.split('/').filter(Boolean)[0];
@@ -45,13 +65,26 @@ const sectionLabel = (url) => {
   return labels[first] || 'Documentation';
 };
 
+const files = listMarkdown();
 const records = [];
-for (const file of listMarkdown()) {
-  const { meta, body } = parseFile(file);
+let skipped = 0;
+
+for (const file of files) {
+  const { meta, body: rawBody } = parseFile(file);
+
+  // Draft and unlisted pages are not public, so they stay out of search.
+  if (meta.draft || meta.unlisted) {
+    skipped++;
+    continue;
+  }
+
+  const body = removeCodeBlocks(rawBody);
   const pagePath = urlFor(file, meta);
-  const title = meta.title || pagePath;
+  // Docusaurus uses the first # heading when the front matter has no title.
+  const h1 = body.match(/^#\s+(.+)$/m)?.[1];
+  const title = meta.title || (h1 ? cleanHeading(h1) : pagePath);
   const lvl0 = sectionLabel(pagePath);
-  const fullUrl = (anchor) => `${SITE_ORIGIN}${BASE_URL}${pagePath === '/' ? '/' : pagePath}${anchor ? `#${anchor}` : ''}`;
+  const fullUrl = (anchor) => `${SITE_ORIGIN}${BASE_URL}${pagePath}${anchor ? `#${anchor}` : ''}`;
 
   const add = (heading, text, anchor) => {
     const content = strip(text);
@@ -70,13 +103,24 @@ for (const file of listMarkdown()) {
   // Split at ## and ### headings: [intro, level, heading, text, level, heading, text, ...]
   const sections = body.split(/^(#{2,3})\s+(.+)$/m);
   add(null, sections[0], null);
+
+  // Anchors follow Docusaurus: an explicit {#id} wins, and repeated slugs get -1, -2, ... like on the page.
+  const seen = {};
   for (let i = 1; i < sections.length; i += 3) {
-    const heading = sections[i + 1].replace(/\s*\{#[^}]+\}\s*$/, '').trim();
-    add(heading, sections[i + 2] || '', slugify(heading));
+    const raw = sections[i + 1];
+    const customId = raw.match(/\{#([^}]+)\}\s*$/)?.[1];
+    const heading = cleanHeading(raw.replace(/\s*\{#[^}]+\}\s*$/, ''));
+    let anchor = customId || slugify(heading);
+    if (seen[anchor] !== undefined) anchor = `${anchor}-${++seen[anchor]}`;
+    else seen[anchor] = 0;
+    add(heading, sections[i + 2] || '', anchor);
   }
 }
 
-console.log(`Built ${records.length} search records from ${listMarkdown().length} files.`);
+console.log(
+  `Built ${records.length} search records from ${files.length - skipped} files` +
+    (skipped ? ` (skipped ${skipped} draft or unlisted).` : '.'),
+);
 
 if (dryRun) {
   writeFileSync('search-records.json', JSON.stringify(records, null, 2) + '\n');
@@ -94,7 +138,13 @@ const { algoliasearch } = await import('algoliasearch');
 const client = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_ADMIN_KEY);
 const indexName = `${ALGOLIA_INDEX_PREFIX}_${envArg}`;
 
-// Settings are applied first, because replaceAllObjects copies the existing index settings to the new index.
+// Records go up first. replaceAllObjects builds a temporary index and swaps it in atomically,
+// so searches never see a half-built index.
+await client.replaceAllObjects({ indexName, objects: records });
+console.log(`Uploaded ${records.length} records to index "${indexName}".`);
+
+// Settings are applied to the live index afterwards. They are the same on every run, so a slow
+// settings task on Algolia's side is reported as a warning and does not fail the job.
 const { taskID } = await client.setSettings({
   indexName,
   indexSettings: {
@@ -105,8 +155,9 @@ const { taskID } = await client.setSettings({
     snippetEllipsisText: '…',
   },
 });
-await client.waitForTask({ indexName, taskID });
-
-// replaceAllObjects swaps the index atomically, so searches never see a half-built index.
-await client.replaceAllObjects({ indexName, objects: records });
-console.log(`Uploaded ${records.length} records to index "${indexName}".`);
+try {
+  await client.waitForTask({ indexName, taskID, maxRetries: 200 });
+  console.log('Index settings applied.');
+} catch (err) {
+  console.warn(`Settings task ${taskID} is still pending on Algolia's side. It usually completes on its own. ${err.message}`);
+}
