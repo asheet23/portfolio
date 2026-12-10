@@ -3,6 +3,7 @@
 const sidebars = {
   mainSidebar: [
     'intro',
+    'about',
     'work-samples',
     {
       type: 'category',

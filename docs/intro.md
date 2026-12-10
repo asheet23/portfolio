@@ -1,13 +1,12 @@
 ---
 id: intro
-title: About this portfolio
-slug: /
-description: A documentation portfolio by Asheet Jena, showing task-based guides, concept pages, an API reference, and docs-as-code tooling.
+title: Portfolio samples
+description: Original documentation samples by Asheet Jena, including task-based guides, concept pages, an API reference, and docs-as-code tooling.
 ---
 
-# About this portfolio
+# Portfolio samples
 
-I am Asheet Jena, a technical writer with 7+ years of experience in developer documentation, API references, user guides, and docs-as-code. This site is a working sample of how I plan, write, and maintain documentation.
+The samples here show how I structure task-based guides, explain technical concepts, document APIs, and maintain docs-as-code workflows.
 
 All sample content here is original and written for this portfolio. It doesn't use any employer documentation or confidential material.
 
