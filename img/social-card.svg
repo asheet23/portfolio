@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f7f2"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#d9e1dc" stroke-width="2"/>
+  <rect x="48" y="48" width="12" height="534" fill="#28766d"/>
+  <circle cx="1000" cy="190" r="124" fill="#e9efeb"/>
+  <path d="M872 350 C925 300 954 394 1002 340 S1080 286 1120 330" fill="none" stroke="#d18b4d" stroke-width="5"/>
+  <path d="M872 382 C920 338 962 430 1007 378 S1080 330 1120 366" fill="none" stroke="#28766d" stroke-width="3" opacity=".7"/>
+  <text x="112" y="147" fill="#28766d" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">TECHNICAL WRITING PORTFOLIO</text>
+  <text x="108" y="270" fill="#182c2a" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="500">Asheet Jena</text>
+  <text x="112" y="340" fill="#40534e" font-family="Arial, sans-serif" font-size="31">Technical Writer · 7+ years</text>
+  <line x1="112" y1="402" x2="690" y2="402" stroke="#d9e1dc" stroke-width="2"/>
+  <text x="112" y="462" fill="#182c2a" font-family="Arial, sans-serif" font-size="25">Developer docs · API references · Docs-as-code</text>
+  <text x="112" y="532" fill="#687872" font-family="Arial, sans-serif" font-size="19">asheet23.github.io/portfolio</text>
+</svg>
