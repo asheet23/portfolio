@@ -5,7 +5,7 @@
   },
   {
     "term": "acute mountain sickness",
-    "definition": "A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too quickly. Also called AMS."
+    "definition": "A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too fast. Also called AMS."
   },
   {
     "term": "altitude profile",
@@ -17,7 +17,7 @@
   },
   {
     "term": "carburetor",
-    "definition": "A device that mixes air and fuel for the engine. It does not sense air density, so the mixture becomes richer as altitude increases."
+    "definition": "A device that mixes air and fuel for the engine. It doesn't sense air density, so the mixture becomes richer as altitude increases."
   },
   {
     "term": "fuel injection",
@@ -25,11 +25,11 @@
   },
   {
     "term": "HACE",
-    "definition": "High-altitude cerebral edema: swelling of the brain caused by altitude. It is a medical emergency."
+    "definition": "High-altitude cerebral edema: swelling of the brain caused by altitude. It's a medical emergency."
   },
   {
     "term": "HAPE",
-    "definition": "High-altitude pulmonary edema: fluid in the lungs caused by altitude. It is a medical emergency."
+    "definition": "High-altitude pulmonary edema: fluid in the lungs caused by altitude. It's a medical emergency."
   },
   {
     "term": "sleeping altitude",

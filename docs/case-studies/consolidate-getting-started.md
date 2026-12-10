@@ -8,7 +8,7 @@ description: A before-and-after case study of merging three overlapping onboardi
 # Case study: Consolidating onboarding pages
 
 :::info Illustrative recreation
-This case study uses a fictional product, "Example Deploy". It recreates the approach I used on a real onboarding rewrite. The pages and text below are not from any employer.
+This case study uses a fictional product called Example Deploy. It recreates the approach I used on a real onboarding rewrite. The pages and text below aren't from any employer.
 :::
 
 ## The problem
@@ -24,7 +24,7 @@ The pages repeated each other, used different names for the same thing (for exam
 ## My approach
 
 1. **Mapped the reader's goal.** The goal is a first successful deployment, so the content should follow that sequence.
-2. **Audited the three pages.** I listed every step, and marked repeated steps, outdated steps, and steps that were really background information.
+2. **Audited the three pages.** I listed every step, and marked repeated steps, outdated steps, and steps that were background information.
 3. **Standardized terminology.** I picked one name for each concept, checked it against the product UI, and updated every page that used the old name.
 4. **Merged into one task-based page.** I moved background information to concept pages and kept only the steps a reader must do.
 5. **Reduced the steps.** Account setup became a one-line prerequisite, and plan activation became four steps.

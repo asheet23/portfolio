@@ -13,13 +13,13 @@ description: Definitions of the terms used in this portfolio's guides and API do
 ## A {#letter-a}
 
 - **acclimatization**: The process by which your body adjusts to lower oxygen levels at altitude, usually over several days.
-- **acute mountain sickness**: A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too quickly. Also called AMS.
+- **acute mountain sickness**: A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too fast. Also called AMS.
 - **altitude profile**: In the Trip Planner API, the list of sleeping altitudes for a trip, with a warning on any night where the gain is above the recommended limit.
 - **API key**: A secret string that identifies your application when it calls the Trip Planner API. You send it in the X-API-Key header.
 
 ## C {#letter-c}
 
-- **carburetor**: A device that mixes air and fuel for the engine. It does not sense air density, so the mixture becomes richer as altitude increases.
+- **carburetor**: A device that mixes air and fuel for the engine. It doesn't sense air density, so the mixture becomes richer as altitude increases.
 
 ## F {#letter-f}
 
@@ -27,8 +27,8 @@ description: Definitions of the terms used in this portfolio's guides and API do
 
 ## H {#letter-h}
 
-- **HACE**: High-altitude cerebral edema: swelling of the brain caused by altitude. It is a medical emergency.
-- **HAPE**: High-altitude pulmonary edema: fluid in the lungs caused by altitude. It is a medical emergency.
+- **HACE**: High-altitude cerebral edema: swelling of the brain caused by altitude. It's a medical emergency.
+- **HAPE**: High-altitude pulmonary edema: fluid in the lungs caused by altitude. It's a medical emergency.
 
 ## S {#letter-s}
 

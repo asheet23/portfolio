@@ -9,7 +9,7 @@ description: A documentation portfolio by Asheet Jena, showing task-based guides
 
 I am Asheet Jena, a technical writer with 7+ years of experience in developer documentation, API references, user guides, and docs-as-code. This site is a working sample of how I plan, write, and maintain documentation.
 
-All sample content here is original and written for this portfolio. It does not use any employer documentation or confidential material.
+All sample content here is original and written for this portfolio. It doesn't use any employer documentation or confidential material.
 
 ## What you can explore
 

@@ -23,7 +23,7 @@ This site is built with docs-as-code practices: content is Markdown in Git, and 
 
 Some pages are MDX files (`.mdx`) that embed React components:
 
-- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too quickly.
+- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too fast.
 - `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](../api/reference.mdx).
 
 ## Glossary pipeline
@@ -57,7 +57,15 @@ The script replaces the index atomically, so searches never see a half-built ind
 
 ## Linting
 
-Vale checks the docs against the Microsoft style package and the custom rules in `styles/Portfolio`.
+Vale checks the docs against the Microsoft style package and the custom rules in `styles/Portfolio`. The config shows warnings and errors, and skips suggestions.
+
+Three Microsoft rules are turned off on purpose, and the reasons are in `.vale.ini`:
+
+| Rule | Why it's off |
+| --- | --- |
+| `FirstPerson` | A portfolio is written in my own voice. |
+| `HeadingAcronyms` | Terms such as API and MDX are what developers search for in headings. |
+| `GeneralURL` | The audience is developers, so "URL" is the correct term. |
 
 ```bash
 vale sync
