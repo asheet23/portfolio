@@ -61,3 +61,95 @@
 .menu__link.portfolioSocialLink::before {
   flex: 0 0 1.25rem;
 }
+
+/* Internal documentation link previews */
+.portfolio-link-preview {
+  position: fixed;
+  z-index: 1200;
+  display: grid;
+  gap: 0.35rem;
+  width: min(22rem, calc(100vw - 24px));
+  padding: 0.8rem 0.9rem;
+  color: var(--ifm-font-color-base);
+  background-color: #fff;
+  background-image: none;
+  opacity: 1;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.6rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+
+.portfolio-link-preview[hidden] {
+  display: none;
+}
+
+[data-theme='dark'] .portfolio-link-preview {
+  background-color: #1b1b1d;
+}
+
+.portfolio-link-preview strong {
+  color: var(--ifm-heading-color);
+}
+
+.portfolio-link-preview span {
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Accessible image viewer for unlinked documentation images */
+.markdown img:not(.no-zoom) {
+  cursor: zoom-in;
+}
+
+.markdown a img:not(.no-zoom) {
+  cursor: pointer;
+}
+
+.markdown img[role='button']:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.portfolio-image-viewer {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgb(8 12 18 / 92%);
+}
+
+.portfolio-image-viewer__image {
+  display: block;
+  max-width: min(94vw, 90rem);
+  max-height: calc(100vh - 5rem);
+  object-fit: contain;
+  border-radius: 0.25rem;
+}
+
+.portfolio-image-viewer__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.portfolio-image-viewer__close:hover,
+.portfolio-image-viewer__close:focus-visible {
+  background: rgb(255 255 255 / 24%);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

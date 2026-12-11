@@ -6,3 +6,4 @@ build/
 search-records.json
 npm-debug.log*
 glossary/candidates.json
+static/docs-previews.json

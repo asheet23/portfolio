@@ -1,0 +1,1 @@
+{"parameters":[{"name":"tripId","in":"path","required":true,"schema":{"type":"string"},"description":"The unique ID of the trip."}]}
