@@ -18,17 +18,18 @@ paths:
         - name: limit
           in: query
           schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
-          description: Maximum number of trips to return.
+          description: Number of trips to return.
         - name: cursor
           in: query
           schema: { type: string }
-          description: Cursor returned as next_cursor in a previous response.
+          description: Opaque cursor returned as next_cursor in a previous response.
       responses:
         '200':
-          description: A page of trips.
+          description: A page of trips. next_cursor is null when there are no more results.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/TripList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
     post:
       summary: Create a trip
@@ -58,11 +59,12 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Trip' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
   /trips/{tripId}/altitude-profile:
     get:
       summary: Get the altitude profile of a trip
-      description: Returns the sleeping altitude for each night and flags nights that rise too quickly.
+      description: Returns the sleeping altitude for each night and flags nights where the gain is above the recommended limit.
       operationId: getAltitudeProfile
       parameters:
         - $ref: '#/components/parameters/TripId'
@@ -72,6 +74,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AltitudeProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
 components:
   securitySchemes:
@@ -106,24 +109,28 @@ components:
       allOf:
         - $ref: '#/components/schemas/TripInput'
         - type: object
+          required: [id, created_at]
           properties:
             id: { type: string, example: trip_8f2a }
-            created_at: { type: string, format: date-time }
+            created_at: { type: string, format: date-time, example: '2026-12-01T09:30:00Z' }
     TripList:
       type: object
+      required: [data, next_cursor]
       properties:
         data:
           type: array
           items: { $ref: '#/components/schemas/Trip' }
-        next_cursor: { type: string, nullable: true }
+        next_cursor: { type: string, nullable: true, example: cur_01hzy9 }
     AltitudeProfile:
       type: object
+      required: [trip_id, nights]
       properties:
-        trip_id: { type: string }
+        trip_id: { type: string, example: trip_8f2a }
         nights:
           type: array
           items:
             type: object
+            required: [stop, elevation_m, gain_m, warning]
             properties:
               stop: { type: string }
               elevation_m: { type: integer }
@@ -131,16 +138,23 @@ components:
               warning: { type: boolean, description: True if the gain exceeds the recommended limit. }
     Error:
       type: object
+      required: [code, message]
       properties:
         code: { type: string }
         message: { type: string }
   responses:
     BadRequest:
-      description: The request is invalid.
-      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+      description: The request body or a query parameter is invalid.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
     Unauthorized:
       description: The API key is missing or invalid.
-      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
     NotFound:
       description: The trip does not exist.
-      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
