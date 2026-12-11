@@ -74,5 +74,7 @@ npm run lint:docs
 
 ## CI/CD
 
-- **Pull requests:** build the site, run Vale, and update the dev search index when credentials are available.
-- **Merge to main:** build the site, update the production search index, and publish the build to the `gh-pages` branch for GitHub Pages.
+- **Pull requests:** build the site, run Vale, and update the dev search index when the Algolia configuration and required secrets are available.
+- **Pushes to `main`:** build the site, update the production search index when configured, and publish the build to the `gh-pages` branch for GitHub Pages.
+
+See the [docs build and deployment case study](../case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](documentation-standards.md) for the contribution checklist.

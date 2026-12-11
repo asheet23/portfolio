@@ -4,6 +4,10 @@
     "definition": "The process by which your body adjusts to lower oxygen levels at altitude, usually over several days."
   },
   {
+    "term": "Activate your plan",
+    "definition": "Enable billing for your account so you can start a deployment."
+  },
+  {
     "term": "acute mountain sickness",
     "definition": "A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too fast. Also called AMS."
   },
@@ -16,12 +20,28 @@
     "definition": "A secret string that identifies your application when it calls the Trip Planner API. You send it in the X-API-Key header."
   },
   {
+    "term": "Audited the three pages.",
+    "definition": ""
+  },
+  {
     "term": "carburetor",
     "definition": "A device that mixes air and fuel for the engine. It doesn't sense air density, so the mixture becomes richer as altitude increases."
   },
   {
+    "term": "Create an account",
+    "definition": "Register with the service to get access to its features."
+  },
+  {
+    "term": "Example request",
+    "definition": "A sample API call that shows the endpoint, headers, and request data to send."
+  },
+  {
     "term": "fuel injection",
     "definition": "A system that sprays fuel into the engine and uses sensors to adjust the mixture automatically as air density changes."
+  },
+  {
+    "term": "Get your credentials",
+    "definition": "Find the app ID and secret you need to configure the service."
   },
   {
     "term": "HACE",
@@ -32,8 +52,24 @@
     "definition": "High-altitude pulmonary edema: fluid in the lungs caused by altitude. It's a medical emergency."
   },
   {
+    "term": "Mapped the reader's goal.",
+    "definition": ""
+  },
+  {
+    "term": "Redirected the old pages.",
+    "definition": ""
+  },
+  {
+    "term": "Reduced the steps.",
+    "definition": ""
+  },
+  {
     "term": "sleeping altitude",
     "definition": "The altitude where you spend the night. It matters more for acclimatization than the highest point you cross during the day."
+  },
+  {
+    "term": "Standardized terminology.",
+    "definition": ""
   },
   {
     "term": "stop",

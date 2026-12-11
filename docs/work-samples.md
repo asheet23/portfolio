@@ -1,10 +1,18 @@
 ---
 id: work-samples
 title: Work samples
-description: Links to the public documentation sets Asheet Jena works on professionally.
+description: Links to portfolio samples and public documentation sets Asheet Jena works on professionally.
 ---
 
 # Work samples
+
+This page combines a neutral portfolio sample with links to public professional documentation.
+
+## Portfolio sample
+
+- [MDX content reuse](work-samples/mdx-content-reuse.mdx): A neutral example of sharing migration steps while keeping provider-specific content separate.
+
+## Professional documentation
 
 The documentation below is written and maintained by me as a Technical Writer at GrapeCity India. It's separate from the sample content in this portfolio.
 
