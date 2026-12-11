@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import type { Config } from '@docusaurus/types';
-import { mkdir, writeFile } from 'node:fs/promises';
+import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const GITHUB_USER = 'asheet23';
@@ -47,6 +48,10 @@ const config: Config = {
   title: 'Asheet Jena',
   tagline: 'Technical writing for developer documentation, API references, and docs-as-code.',
   favicon: 'img/favicon.svg',
+  customFields: {
+    feedbackEndpoint:
+      'https://script.google.com/macros/s/AKfycbwi3o7UCoUR7RdMFPK6MpjymyrifZY-EKPPvhbfKWpJgH_mHFYR7ckawPhrPVdyXw/exec',
+  },
 
   url: `https://${GITHUB_USER}.github.io`,
   baseUrl: `/${REPO}/`,
@@ -60,6 +65,174 @@ const config: Config = {
   i18n: { defaultLocale: 'en', locales: ['en'] },
 
   plugins: [
+    () => ({
+      name: 'portfolio-webpack-compatibility',
+      configureWebpack(_config, isServer) {
+        if (isServer) return {};
+        return {
+          optimization: { concatenateModules: false },
+          module: {
+            rules: [
+              {
+                test: /[\\/]node_modules[\\/](?:docusaurus-plugin-openapi-docs|docusaurus-theme-openapi-docs)[\\/]/,
+                parser: { javascript: { exportsPresence: false } },
+              },
+            ],
+          },
+        };
+      },
+    }),
+    () => ({
+      name: 'portfolio-structured-data',
+      async postBuild({outDir, baseUrl}: {outDir: string; baseUrl: string}) {
+        const htmlFiles: string[] = [];
+        async function collectHtml(dir: string) {
+          for (const entry of await readdir(dir, {withFileTypes: true})) {
+            const filePath = join(dir, entry.name);
+            if (entry.isDirectory()) await collectHtml(filePath);
+            else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(filePath);
+          }
+        }
+
+        await collectHtml(outDir);
+        const siteUrl = 'https://' + GITHUB_USER + '.github.io' + (baseUrl.endsWith('/') ? baseUrl : baseUrl + '/');
+        const personId = siteUrl + '#person';
+        const websiteId = siteUrl + '#website';
+
+        for (const filePath of htmlFiles) {
+          let html = await readFile(filePath, 'utf8');
+          if (!html.includes('</head>') || html.includes('portfolio-structured-data')) continue;
+
+          const relativePath = filePath
+            .slice(outDir.length)
+            .replace(/^[\\/]+/, '')
+            .replaceAll('\\', '/');
+          const pagePath = relativePath.endsWith('index.html')
+            ? relativePath.slice(0, -'index.html'.length)
+            : relativePath;
+          if (relativePath === '404.html' || relativePath.endsWith('/404.html')) continue;
+          const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
+          if (titleMatch?.[1]?.trim() === 'Page moved') continue;
+          const canonicalHref = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1];
+          const ogUrl = html.match(/<meta\b(?=[^>]*\bproperty=["']og:url["'])(?=[^>]*\bcontent=["']([^"']+)["'])[^>]*>/i)?.[1];
+          const pageUrl = new URL(canonicalHref || ogUrl || siteUrl + pagePath, 'https://' + GITHUB_USER + '.github.io').href;
+          const title = titleMatch?.[1]?.replace(/&amp;/g, '&').trim() || 'Asheet Jena';
+          const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
+            .map(([tag]) => tag)
+            .find((tag) => /\bname=["']description["']/i.test(tag));
+          const description = descriptionTag?.match(/\bcontent=["']([^"']*)["']/i)?.[1]
+            ?.replace(/&amp;/g, '&')
+            .replace(/&quot;/g, '"');
+          const isDocumentationPage = relativePath.split('/').includes('docs');
+          const breadcrumbMarkup =
+            html.match(/<nav[^>]*aria-label=["']Breadcrumbs["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+          const breadcrumbItems = [...breadcrumbMarkup.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
+            .map(([, itemMarkup], index) => {
+              const link = itemMarkup.match(/<a\b([^>]*)href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
+              const labelMarkup = link?.[3] || itemMarkup;
+              const label =
+                labelMarkup
+                  .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+                  .replace(/<[^>]+>/g, ' ')
+                  .replace(/&nbsp;/g, ' ')
+                  .replace(/&amp;/g, '&')
+                  .replace(/\s+/g, ' ')
+                  .trim() ||
+                link?.[1].match(/aria-label=["']([^"']+)["']/i)?.[1] ||
+                (index === 0 ? 'Home' : '');
+              if (!label) return null;
+              const itemUrl = link
+                ? new URL(link[2].replace(/&amp;/g, '&'), 'https://' + GITHUB_USER + '.github.io').href
+                : pageUrl;
+              return {'@type': 'ListItem', position: index + 1, name: label, item: itemUrl};
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null);
+          const breadcrumbList = breadcrumbItems.length
+            ? {'@type': 'BreadcrumbList', itemListElement: breadcrumbItems}
+            : null;
+          const pageEntity = {
+            '@type': isDocumentationPage ? 'TechArticle' : 'WebPage',
+            '@id': pageUrl + '#webpage',
+            url: pageUrl,
+            name: title,
+            ...(description ? {description} : {}),
+            inLanguage: 'en',
+            isPartOf: {'@id': websiteId},
+            ...(isDocumentationPage ? {author: {'@id': personId}} : {}),
+          };
+          const structuredData = {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Person',
+                '@id': personId,
+                name: 'Asheet Jena',
+                jobTitle: 'Technical Writer',
+                url: siteUrl,
+                sameAs: [
+                  'https://in.linkedin.com/in/asheetjenaofficial',
+                  'https://github.com/' + GITHUB_USER,
+                ],
+              },
+              {
+                '@type': 'WebSite',
+                '@id': websiteId,
+                url: siteUrl,
+                name: 'Asheet Jena | Technical Writing Portfolio',
+                description: 'Technical writing portfolio with developer documentation, API references, guides, and docs-as-code examples.',
+                publisher: {'@id': personId},
+              },
+              ...(breadcrumbList ? [breadcrumbList] : []),
+              pageEntity,
+            ],
+          };
+          const script = '<script id="portfolio-structured-data" type="application/ld+json">' +
+            JSON.stringify(structuredData).replace(/</g, '\\u003c') +
+            '</script>';
+          // Docusaurus adds its own BreadcrumbList; drop it so only the fuller one below remains.
+          html = html.replace(
+            /<script data-rh="true" type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":"BreadcrumbList"(?:(?!<\/script>)[\s\S])*?<\/script>/g,
+            '',
+          );
+          html = html.replace('</head>', script + '</head>');
+          await writeFile(filePath, html, 'utf8');
+        }
+      },
+    }),
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'api',
+        docsPluginId: 'classic',
+        config: {
+          tripPlanner: {
+            specPath: 'static/openapi/trip-planner.yaml',
+            outputDir: 'docs/api-reference',
+            hideSendButton: true,
+            showSchemas: true,
+            sidebarOptions: {
+              groupPathsBy: 'tag',
+              categoryLinkSource: 'auto',
+            },
+          } satisfies OpenApiPlugin.Options,
+        },
+      },
+    ],
+    [
+      'docusaurus-plugin-llms',
+      {
+        generateLLMsTxt: true,
+        generateLLMsFullTxt: true,
+        generateMarkdownFiles: true,
+        addMdExtension: true,
+        excludeImports: true,
+        removeDuplicateHeadings: true,
+        // Generated API pages are JSX-only, so their Markdown has no readable content.
+        ignoreFiles: ['api-reference/**', 'docs/api-reference/**'],
+        title: 'Asheet Jena Documentation',
+        description: 'Technical writing portfolio with developer documentation, API references, guides, and docs-as-code examples.',
+      },
+    ],
     () => ({
       name: 'portfolio-legacy-doc-redirects',
       async postBuild({ outDir, baseUrl }: { outDir: string; baseUrl: string }) {
@@ -91,6 +264,9 @@ const config: Config = {
     }),
   ],
 
+  themes: ['docusaurus-theme-openapi-docs'],
+  clientModules: ['./src/clientModules/linkPreview.js', './src/clientModules/imageViewer.js'],
+
   presets: [
     [
       'classic',
@@ -98,6 +274,7 @@ const config: Config = {
         docs: {
           routeBasePath: '/docs',
           sidebarPath: './sidebars.js',
+          docItemComponent: '@theme/ApiItem',
           // editUrl: `https://github.com/${GITHUB_USER}/${REPO}/edit/main/`,
         },
         blog: false,
@@ -133,7 +310,10 @@ const config: Config = {
       style: 'dark',
       copyright: `© ${new Date().getFullYear()} Asheet Jena. Original samples are for portfolio demonstration.`,
     },
-    metadata: [{ name: 'twitter:card', content: 'summary_large_image' }],
+    metadata: [
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'portfolio-base-url', content: `/${REPO}/` },
+    ],
     prism: { additionalLanguages: ['bash', 'yaml', 'json'] },
     ...algolia,
   },

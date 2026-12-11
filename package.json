@@ -4,9 +4,11 @@
   "private": true,
   "description": "Documentation portfolio: high-altitude motorcycle guide, a sample API reference, and docs-as-code tooling.",
   "scripts": {
-    "start": "docusaurus start",
-    "build": "npm run glossary:build && docusaurus build",
+    "start": "npm run previews:build && docusaurus start",
+    "api:generate": "docusaurus clean-api-docs tripPlanner && docusaurus gen-api-docs tripPlanner",
+    "build": "npm run glossary:build && npm run previews:build && docusaurus build",
     "serve": "docusaurus serve",
+    "previews:build": "node scripts/generate-doc-previews.mjs",
     "glossary:extract": "node scripts/extract-glossary-terms.mjs",
     "glossary:merge": "node scripts/merge-glossary.mjs",
     "glossary:build": "node scripts/build-glossary-page.mjs",
@@ -31,7 +33,14 @@
     "@types/react-dom": "^19.3.0",
     "algoliasearch": "^5.0.0",
     "dotenv": "^16.4.5",
+    "docusaurus-plugin-openapi-docs": "5.2.0",
+    "docusaurus-theme-openapi-docs": "5.2.0",
+    "docusaurus-plugin-llms": "0.6.1",
     "typescript": "^7.0.2"
+  },
+  "browserslist": {
+    "production": ["chrome >= 109", "edge >= 109", "firefox >= 115", "safari >= 16"],
+    "development": ["last 1 chrome version", "last 1 firefox version", "last 1 safari version"]
   },
   "engines": {
     "node": ">=20.0"

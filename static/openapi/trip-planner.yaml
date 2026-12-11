@@ -7,12 +7,19 @@ info:
     This API is sample content for a documentation portfolio and does not exist.
 servers:
   - url: https://api.example.com/v2
+tags:
+  - name: Trips
+    description: Create, list, and retrieve trips.
+  - name: Altitude profiles
+    description: Review the sleeping altitudes planned for a trip.
 security:
   - ApiKeyAuth: []
 paths:
   /trips:
     get:
-      summary: List trips
+      tags: [Trips]
+      summary: List saved motorcycle trips
+      description: Returns trips in reverse chronological order. Use the cursor from a previous response to retrieve the next page; the response returns up to 100 trips.
       operationId: listTrips
       parameters:
         - name: limit
@@ -32,7 +39,9 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
     post:
-      summary: Create a trip
+      tags: [Trips]
+      summary: Create a motorcycle trip with overnight stops
+      description: Saves a named trip and its overnight stops. Each stop needs a name and sleeping altitude in meters. The response includes the new trip ID and creation time.
       operationId: createTrip
       requestBody:
         required: true
@@ -49,7 +58,9 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
   /trips/{tripId}:
     get:
-      summary: Get a trip
+      tags: [Trips]
+      summary: Retrieve a trip by ID
+      description: Returns the saved trip, including its name, overnight stops, sleeping altitudes, ID, and creation time. Returns 404 if the trip ID does not exist.
       operationId: getTrip
       parameters:
         - $ref: '#/components/parameters/TripId'
@@ -63,8 +74,9 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /trips/{tripId}/altitude-profile:
     get:
-      summary: Get the altitude profile of a trip
-      description: Returns the sleeping altitude for each night and flags nights where the gain is above the recommended limit.
+      tags: [Altitude profiles]
+      summary: Get a trip’s nightly altitude profile and ascent warnings
+      description: Returns each overnight stop with its sleeping altitude and altitude gain from the previous night. The warning field is true when the gain exceeds the recommended limit.
       operationId: getAltitudeProfile
       parameters:
         - $ref: '#/components/parameters/TripId'

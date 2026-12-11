@@ -1,0 +1,1 @@
+{"parameters":[{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":100,"default":20},"description":"Number of trips to return."},{"name":"cursor","in":"query","schema":{"type":"string"},"description":"Opaque cursor returned as next_cursor in a previous response."}]}

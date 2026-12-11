@@ -1,0 +1,16 @@
+.docContent {
+  position: relative;
+}
+
+.docContent :global(.theme-doc-markdown h1:first-child),
+.docContent :global(.theme-doc-markdown header:first-child h1) {
+  padding-right: 8.5rem;
+}
+
+@media (max-width: 600px) {
+  .docContent :global(.theme-doc-markdown h1:first-child),
+  .docContent :global(.theme-doc-markdown header:first-child h1) {
+    padding-right: 8.5rem;
+    padding-top: 0;
+  }
+}
