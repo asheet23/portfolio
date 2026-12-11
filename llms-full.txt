@@ -1,0 +1,1227 @@
+# Asheet Jena Documentation
+
+> Technical writing portfolio with developer documentation, API references, guides, and docs-as-code examples.
+
+This file contains all documentation content in a single document following the llmstxt.org standard.
+
+## About
+
+I’m Asheet Jena, a technical writer with 7+ years of experience in developer documentation, API references, user guides, and docs-as-code.
+
+I work across the full documentation lifecycle: learning how a product works, organizing information around user goals, writing and reviewing content, and maintaining the systems that publish it.
+
+### Areas of focus
+
+- Developer documentation and product guides
+- API references, examples, and migration guidance
+- Information architecture and terminology
+- Docs-as-code workflows, CI/CD, and content quality checks
+- Search and documentation tooling
+
+### Professional work
+
+See [professional work samples](work-samples.md) for published documentation for BuildNinja and kenzoAI.
+
+The examples elsewhere in this portfolio use fictional products and original content. They don't reproduce employer documentation, code, or confidential information.
+
+### Contact
+
+- [Connect on LinkedIn](https://in.linkedin.com/in/asheetjenaofficial)
+
+---
+
+## Authentication
+
+The Trip Planner API uses an API key to authenticate requests. Send the key in the `X-API-Key` header. The API doesn’t accept the key as a query parameter.
+
+### Send the key
+
+Store the key in an environment variable instead of writing it in a command or committing it to source control:
+
+```bash
+export TRIP_API_KEY="your-api-key"
+curl https://api.example.com/v2/trips \
+  -H "X-API-Key: $TRIP_API_KEY"
+```
+
+The URL and key above are examples for a fictional API; they don't connect to a live service.
+
+### Keep your key safe
+
+- Store the key in an environment variable or a secrets manager.
+- Don't commit the key to source control or include it in client-side code.
+- Rotate the key if you think it has been exposed.
+- Avoid including real keys in logs, screenshots, or support requests.
+
+### Authentication errors
+
+| Status | Code | Meaning | Fix |
+| --- | --- | --- | --- |
+| 401 | `missing_api_key` | The `X-API-Key` header isn't present. | Add the header. |
+| 401 | `invalid_api_key` | The key is wrong or revoked. | Check the environment variable and generate a new key if needed. |
+
+Both errors return a JSON body with a `code` and a `message`, for example:
+
+```json
+{
+  "code": "missing_api_key",
+  "message": "The X-API-Key header is required."
+}
+```
+
+:::warning
+API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+:::
+
+---
+
+## Trip Planner API (sample)
+
+:::info Fictional API
+The Trip Planner API is invented for this portfolio. Its endpoints, URLs, and keys don't exist. This sample demonstrates how I document a REST API.
+:::
+
+The Trip Planner API lets you create motorcycle trips and check whether the planned sleeping altitudes exceed the recommended altitude-gain limit.
+
+### What you can do
+
+- Create and retrieve trips.
+- List trips with cursor-based pagination.
+- Get an altitude profile that flags nights where the gain is above the API's recommended limit.
+
+### Base URL and authentication
+
+All endpoints use this base URL:
+
+```text
+https://api.example.com/v2
+```
+
+Send your API key in the `X-API-Key` header. See [Authentication](authentication.md) for key handling and error responses.
+
+### Create a trip
+
+The following example creates a trip with two overnight stops. Set `TRIP_API_KEY` in your shell before running the command.
+
+```bash
+curl -X POST https://api.example.com/v2/trips \
+  -H "X-API-Key: $TRIP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Spiti loop",
+    "stops": [
+      { "name": "Kalpa", "elevation_m": 2670 },
+      { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+    ]
+  }'
+```
+
+A successful request returns `201 Created` and the new trip:
+
+```json
+{
+  "id": "trip_8f2a",
+  "name": "Spiti loop",
+  "stops": [
+    { "name": "Kalpa", "elevation_m": 2670 },
+    { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+  ],
+  "created_at": "2026-12-01T09:30:00Z"
+}
+```
+
+### Check the altitude profile
+
+Use the returned trip ID to request the altitude profile:
+
+```bash
+curl https://api.example.com/v2/trips/trip_8f2a/altitude-profile \
+  -H "X-API-Key: $TRIP_API_KEY"
+```
+
+The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](reference.mdx) for endpoint details and [Release notes](release-notes.md) for version history.
+
+---
+
+## Migrate from v1 to v2
+
+v2 contains breaking changes. Follow these steps to update your integration.
+
+### Before you begin
+
+- You have a v2 API key.
+- You have a test trip you can use to check your changes.
+
+### Step 1: Move the API key to a header
+
+In v1, you sent the key as a query parameter. In v2, send it in the `X-API-Key` header.
+
+```diff
+- GET /v1/routes?api_key=YOUR_KEY
++ GET /v2/trips
++ X-API-Key: YOUR_KEY
+```
+
+### Step 2: Rename routes to trips
+
+Change every `/routes` path to `/trips`, and every `routeId` to `tripId`.
+
+### Step 3: Update pagination
+
+Replace `page` and `per_page` with `cursor` and `limit`. Read `next_cursor` from each response and pass it as `cursor` to get the next page. When `next_cursor` is `null`, there are no more results.
+
+### Step 4: Rename the elevation field
+
+Change `elevation` to `elevation_m` in requests and responses. The value is always in meters.
+
+### Step 5: Check your integration
+
+1. Create a test trip.
+2. List trips and follow `next_cursor` to the end.
+3. Get the altitude profile for the trip.
+
+If every call returns a `2xx` status, your migration is complete.
+
+### Summary of changes
+
+| v1 | v2 |
+| --- | --- |
+| `?api_key=` query parameter | `X-API-Key` header |
+| `/routes` | `/trips` |
+| `page`, `per_page` | `cursor`, `limit` |
+| `elevation` | `elevation_m` |
+
+---
+
+## API reference
+
+The full machine-readable definition is in the OpenAPI file.
+
+All endpoints use `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](authentication.md). The API and examples are fictional.
+
+### List trips
+
+`GET /trips`
+
+Returns trips in a stable order. Use `next_cursor` from a response as the `cursor` value in the next request. A `null` cursor means there are no more results.
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `limit` | query | integer | No | Number of trips to return, from 1 to 100. Defaults to 20. |
+| `cursor` | query | string | No | Opaque cursor returned as `next_cursor` by the previous response. |
+
+**Response `200`**
+
+```json
+{
+  "data": [
+    {
+      "id": "trip_8f2a",
+      "name": "Spiti loop",
+      "stops": [
+        { "name": "Kalpa", "elevation_m": 2670 },
+        { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+      ],
+      "created_at": "2026-12-01T09:30:00Z"
+    }
+  ],
+  "next_cursor": "cur_01hzy9"
+}
+```
+
+Request the next page with `GET /trips?limit=20&cursor=cur_01hzy9`. When the response has `"next_cursor": null`, pagination is complete.
+
+**Errors:** `400` for an invalid limit or cursor; `401` if the API key is missing or invalid.
+
+### Create a trip
+
+`POST /trips`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | A name for the trip. |
+| `stops` | array of stop | Yes | The overnight stops, in order. |
+
+A **stop** has these fields:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | Name of the stop. |
+| `elevation_m` | integer | Yes | Sleeping altitude in meters. |
+| `notes` | string | No | A free-text note about the stop. Added in v1.4.0. |
+
+**Example request**
+
+```json
+{
+  "name": "Spiti loop",
+  "stops": [
+    { "name": "Kalpa", "elevation_m": 2670 },
+    { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+  ]
+}
+```
+
+**Response `201`**
+
+```json
+{
+  "id": "trip_8f2a",
+  "name": "Spiti loop",
+  "stops": [
+    { "name": "Kalpa", "elevation_m": 2670 },
+    { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+  ],
+  "created_at": "2026-12-01T09:30:00Z"
+}
+```
+
+**Errors:** `400` if the request body is invalid; `401` if the API key is missing or invalid.
+
+### Get a trip
+
+`GET /trips/{tripId}`
+
+| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `tripId` | path | string | Yes | The unique ID of the trip. |
+
+**Response `200`** returns a trip with the same fields as the create response.
+
+**Errors:** `401` if the API key is missing or invalid; `404` if the trip doesn't exist.
+
+### Get the altitude profile
+
+`GET /trips/{tripId}/altitude-profile`
+
+Returns the sleeping altitude for each night and flags nights where the gain is above the API's recommended limit.
+
+**Response `200`**
+
+```json
+{
+  "trip_id": "trip_8f2a",
+  "nights": [
+    { "stop": "Kalpa", "elevation_m": 2670, "gain_m": 470, "warning": false },
+    { "stop": "Kaza", "elevation_m": 3800, "gain_m": 1130, "warning": true }
+  ]
+}
+```
+
+**Errors:** `401` if the API key is missing or invalid; `404` if the trip doesn't exist.
+
+### Error responses
+
+Errors use a JSON object with a `code` and a human-readable `message`.
+
+```json
+{
+  "code": "invalid_request",
+  "message": "The limit must be between 1 and 100."
+}
+```
+
+| Status | Meaning |
+| --- | --- |
+| 400 | The request or a query parameter is invalid. |
+| 401 | The API key is missing or invalid. |
+| 404 | The requested trip doesn't exist. |
+
+See the OpenAPI file for the complete schema and response definitions.
+
+---
+
+## Release notes
+
+### 2.0.0
+
+**Released:** 2026-11-15 (sample date)
+
+#### Breaking changes
+
+- The API key must now be sent in the `X-API-Key` header. The `api_key` query parameter is no longer accepted.
+- The `/routes` endpoints are renamed to `/trips`.
+- Pagination now uses `cursor` and `next_cursor` instead of `page` and `per_page`.
+- The `elevation` field is renamed `elevation_m` and always uses meters.
+
+#### New
+
+- Added `GET /trips/{tripId}/altitude-profile`, which flags nights where the sleeping altitude rises too fast.
+
+#### Fixed
+
+- `GET /trips` now returns trips in a stable order.
+
+See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+
+### 1.4.0
+
+**Released:** 2026-06-01 (sample date)
+
+- Added an optional `notes` field to stops.
+- Improved error messages for invalid elevations.
+
+---
+
+## AI-assisted documentation workflow
+
+AI can help with focused documentation tasks, but it's not the source of truth. The writer remains responsible for the final content, and a subject-matter expert verifies technical claims before publication.
+
+### 1. Choose a suitable task
+
+Start with a bounded task that has clear source material, such as:
+
+- Compare a documentation page with a recent product change.
+- Turn approved notes or specifications into a first draft.
+- Identify gaps or repeated instructions across related pages.
+- Draft an example, caption, or alt text for a reviewer to check.
+
+Set the risk level before drafting. Content about security, safety, legal requirements, or financial behavior needs a qualified reviewer.
+
+### 2. Prepare the source material
+
+Give the AI only the information needed for the task:
+
+- The authoritative specification, interface text, code, or release notes.
+- The intended reader and the task they need to complete.
+- The approved style guide and terminology.
+- The output format, such as MDX with front matter.
+
+Remove credentials and personal or customer data. Use only tools approved for the information being shared. Tell the AI to mark missing details as `[NEEDS INPUT]` instead of guessing.
+
+### 3. Request a constrained draft
+
+Ask for a draft that uses the supplied sources, preserves technical names and values, and follows the requested structure. Treat every generated instruction, API example, and product claim as unverified.
+
+### 4. Verify the technical content
+
+Check each claim against the product or its authoritative source. Follow procedures in a test environment and run code samples. Ask an SME to confirm behavior that the writer can't verify independently.
+
+### 5. Review and publish
+
+Edit for clarity, terminology, and the intended reader. Run the documentation lint and build checks, then send the change through the normal pull request review. The reviewer should know that AI assisted the draft. Publish only after the required human approvals.
+
+### 6. Learn from the result
+
+Review user feedback, corrections, and repeated support questions. Use those findings to improve the source material, prompt, or review checklist. Measure time and quality before making claims about productivity gains.
+
+### Review checklist
+
+- Does each technical statement have an authoritative source?
+- Have procedures and examples been checked against the product?
+- Are missing details marked instead of invented?
+- Have confidential values and personal data been excluded?
+- Has the right subject-matter expert reviewed the draft?
+- Did the documentation build and style checks pass?
+
+---
+
+## Case study - Consolidating onboarding pages
+
+## Case study: Consolidating onboarding pages
+
+:::info Illustrative recreation
+This case study uses a fictional product called Example Deploy. It recreates the approach I used on a real onboarding rewrite. The pages and text below aren't from any employer.
+:::
+
+### The problem
+
+New users of Example Deploy had to read three separate pages to make their first successful deployment:
+
+1. **Create an account**: sign-up steps and plan details.
+2. **Get your credentials**: how to find the app ID and secret.
+3. **Activate your plan**: how to enable billing and start a deployment.
+
+The pages repeated each other, used different names for the same thing (for example "App Key" and "App ID"), and sent readers back and forth with links.
+
+### My approach
+
+1. **Mapped the reader's goal.** The goal is a first successful deployment, so the content should follow that sequence.
+2. **Audited the three pages.** I listed every step, and marked repeated steps, outdated steps, and steps that were background information.
+3. **Standardized terminology.** I picked one name for each concept, checked it against the product UI, and updated every page that used the old name.
+4. **Merged into one task-based page.** I moved background information to concept pages and kept only the steps a reader must do.
+5. **Reduced the steps.** Account setup became a one-line prerequisite, and plan activation became four steps.
+6. **Redirected the old pages.** The old URLs forward to the new page, so existing links and search results still work.
+
+### Before and after
+
+| | Before | After |
+| --- | --- | --- |
+| Pages to read | 3 | 1 |
+| Terms for the same credential | 2 | 1 |
+| Account setup | A full page | A one-line prerequisite |
+| Plan activation | Spread across two pages | 4 steps |
+| Cross-page links needed to finish | Several | None |
+
+### What I would measure next
+
+- Support questions about getting started
+- The share of new users who complete a first deployment
+- Search queries that end on the old pages
+
+### What this shows
+
+- Task-based writing and information architecture
+- Terminology governance
+- Working with redirects and link integrity in a docs-as-code workflow
+
+---
+
+## Case study - Building and publishing this documentation site
+
+## Case study: Building and publishing this documentation site
+
+:::note Portfolio project
+This case study describes the public source repository for this portfolio. The examples use its checked-in configuration and workflows; they don't include secret values.
+:::
+
+### The challenge
+
+A documentation site needs a dependable path from an edit to a published page. That path must build the content, catch quality issues, keep search results current, and publish the same generated site that was reviewed.
+
+### The approach
+
+The repository keeps the content and publishing configuration together:
+
+| Part | Responsibility |
+| --- | --- |
+| Markdown and MDX in `docs/` | Store the guides, API sample, case studies, and reference pages as reviewable source. |
+| Docusaurus | Generate the website. The build also regenerates the glossary. |
+| GitHub Actions | Run the build and documentation checks for pull requests and pushes to `main`. |
+| Vale | Check documentation against the Microsoft style package and the portfolio's custom rules. |
+| Algolia | Keep separate development and production search indexes. |
+| GitHub Pages | Serve the generated `build/` output from the `gh-pages` branch. |
+
+### Pull request workflow
+
+1. A pull request triggers the CI workflow.
+2. The workflow installs the locked dependencies with `npm ci` and runs `npm run build`.
+3. The build regenerates the glossary before Docusaurus creates the site.
+4. Vale checks the files in `docs/`.
+5. When Algolia is configured, the workflow runs the development-index update for the pull request.
+
+The build and Vale steps are visible in the workflow:
+
+```yaml
+- run: npm ci
+- run: npm run build
+- name: Lint docs with Vale
+  uses: errata-ai/vale-action@v2
+  with:
+    files: docs
+    fail_on_error: false
+```
+
+### Deployment workflow
+
+A push to `main` triggers the deployment workflow. It installs dependencies, builds the site, updates the production search index when configured, and publishes the generated files to `gh-pages`.
+
+The workflow keeps deployment limited to generated output:
+
+```yaml
+- name: Deploy to gh-pages
+  uses: peaceiris/actions-gh-pages@v4
+  with:
+    github_token: ${{ secrets.GITHUB_TOKEN }}
+    publish_branch: gh-pages
+    publish_dir: ./build
+```
+
+Search credentials are supplied through GitHub Actions secrets and environment variables. The repository contains no credential values in this example.
+
+### Decisions and trade-offs
+
+- **Separate search indexes:** local or pull-request indexing uses the development index; production builds use the production index. This keeps draft content separate from the live search experience.
+- **Build before publish:** the site is generated from the reviewed source instead of being edited directly in the publishing branch.
+- **Vale is advisory in CI:** the current action sets `fail_on_error: false`, so Vale findings are reported without blocking the build. The build itself still has to succeed before deployment.
+- **Search depends on configuration:** indexing is conditional on the Algolia app ID being present, and requires the relevant secrets to be configured.
+
+### What this demonstrates
+
+The workflow connects content design with the engineering steps that maintain a documentation site: version control, automated generation, style checks, search indexing, and publishing. The repository doesn't track user or support outcomes, so this case study makes no claim about measured impact.
+
+### Explore the implementation
+
+- [Docs tooling](../reference/tooling.md)
+- [Documentation standards](../reference/documentation-standards.md)
+- [CI workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/ci.yml)
+- [Deployment workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/deploy.yml)
+
+---
+
+## Case study - Building documentation search records
+
+## Case study: Building documentation search records
+
+### The problem
+
+A search result should take a reader to the page and section that answer their question. Indexing only whole pages can make results hard to scan, and indexing rendered site chrome can add irrelevant text.
+
+### The approach
+
+The portfolio's Node.js indexer reads Markdown and MDX source and creates section-level records for Algolia.
+
+1. It finds published documentation files and skips pages marked as drafts or unlisted.
+2. It removes code blocks before splitting the content at level 2 and level 3 headings.
+3. It cleans the section text by removing MDX imports, JSX tags, and Markdown formatting while retaining link text.
+4. It stores the page title, section heading, content, URL, and anchor in the record.
+5. It limits each section's indexed text to 4,000 characters.
+6. It writes a local dry-run file or uploads records to the selected development or production index.
+
+The Docusaurus search box reads the configured index. Development and production use separate indexes so local work can be checked without replacing the live results.
+
+### Decisions and trade-offs
+
+- **Index the source files:** The script can create records without scraping rendered HTML and its navigation or footer.
+- **Use heading anchors:** A result can link to the relevant section instead of only the page top.
+- **Keep a dry-run path:** The generated `search-records.json` can be reviewed before records are uploaded.
+- **Limit record size:** Sections longer than 4,000 characters are truncated, so long pages may need smaller sections.
+- **Replace the index as a batch:** Algolia's `replaceAllObjects` operation avoids exposing a partly updated set of records.
+
+### What this demonstrates
+
+The indexer connects content structure to search behavior: headings become result destinations, source metadata controls which pages are indexed, and separate environments support review before production updates.
+
+The repository doesn't track search success or reader behavior, so this case study makes no claim about improved search rates or time saved.
+
+### Explore the implementation
+
+- [Search indexer source](https://github.com/asheet23/portfolio/blob/main/scripts/algolia-index.mjs)
+- [Docs build and deployment](./docs-build-and-deployment.md)
+
+---
+
+## Case study - Scaling migration guides with MDX
+
+## Case study: Scaling migration guides with MDX
+
+:::note Portfolio case study
+This describes my work on the BuildNinja migration documentation. It doesn't include employer code, screenshots, or internal metrics.
+:::
+
+### The challenge
+
+The migration documentation covers TeamCity, Jenkins, and GitHub Actions. Readers need the same high-level Open, Review, and Create workflow, along with source-specific mappings, warnings, and screenshots.
+
+Copying every shared step into all three guides would make a correction easy to miss in one of them. Reusing too much content would also hide the differences readers need to understand.
+
+### The approach
+
+The guides import two shared MDX partials for opening an export and reviewing or creating migrated configurations. Each guide passes its source name and identifier so shared instructions can name the system and select the right screenshots.
+
+A `SourceImage` component uses the screenshot name and source identifier to choose an image, while the guide supplies alt text. Provider-specific conversion tables and guidance stay in the relevant guide. Shared migration statuses and conversion definitions have a separate reference page.
+
+### Design decisions
+
+- Keep repeated workflow instructions in partials.
+- Pass only the values that vary between source systems.
+- Keep provider-specific mappings and limitations with each provider guide.
+- Keep page headings in the guides so their table of contents remains useful.
+- Review every guide that imports a partial when that shared content changes.
+
+### What this demonstrates
+
+The migration documentation combines content reuse with local context: common steps stay consistent, while each page retains the details its reader needs. The implementation provides a concrete example of MDX information architecture and reusable screenshot handling.
+
+The public documentation doesn't provide measurements for authoring time or support outcomes, so this case study makes no quantitative impact claim.
+
+### Explore the public documentation
+
+- [Migration guide](https://www.buildninja.io/docs/migration-guide)
+- [Migration reference](https://www.buildninja.io/docs/migration-guide/migration-reference)
+- [Neutral MDX content-reuse example](../work-samples/mdx-content-reuse.mdx)
+
+---
+
+## Case studies
+
+These examples show how I approach documentation structure, maintenance, search, and tooling. Each case study separates verified implementation details from outcomes that would need measurement.
+
+---
+
+## How altitude affects your body and engine
+
+As you climb, the air pressure drops. The proportion of oxygen in the air stays about the same, but each breath contains fewer oxygen molecules. This affects both you and your motorcycle's engine.
+
+### What happens to the body
+
+With less oxygen available, your body increases your breathing rate and heart rate. Over days, it makes other changes, such as producing more red blood cells. This process is **acclimatization**.
+
+If you climb faster than your body can adjust, you can develop **acute mountain sickness** (AMS). Rapid ascent is the main risk factor, which is why [the guide](../guides/high-altitude-riding/acclimatize.md) focuses on gradual gains in sleeping altitude.
+
+### What happens to the engine
+
+An internal combustion engine needs air and fuel in the right ratio. At altitude, each intake stroke draws in less air, so the engine can burn less fuel and make less power. As a common rule of thumb, an engine without forced induction loses about 10 percent of its power for every 1,000 m of altitude gain. At 4,000 m, it may produce around 60 percent of its sea-level power. Exact figures vary by engine.
+
+| Engine type | What it does as air thins |
+| --- | --- |
+| Carburetor | Doesn't sense air density, so the mixture becomes richer. It may run rough unless rejetted. |
+| Fuel injection | Uses sensors to adjust the mixture. It copes better with thin air but still loses power, and idling can become unstable at the highest passes. |
+
+### What this means for riders
+
+- Ride with a safety margin, because the motorcycle has less power in reserve.
+- Plan for slower progress and more time.
+- Keep the body and the motorcycle in good condition before you go.
+
+### Related topics
+
+- [Acclimatize](../guides/high-altitude-riding/acclimatize.md)
+- [Prepare your motorcycle](../guides/high-altitude-riding/prepare-your-motorcycle.md)
+
+---
+
+## Acclimatize
+
+**Acclimatization** is your body's adjustment to lower oxygen levels. Gaining altitude too fast is the main cause of **acute mountain sickness** (AMS).
+
+### Before you begin
+
+- You have a day-by-day plan from [Plan your trip](plan-your-trip.mdx).
+- You have talked to a doctor about your health and any medicines.
+
+### Ascend gradually
+
+1. Spend at least one night at a moderate altitude, around 2,500 to 3,000 m, before going higher.
+2. Above 3,000 m, increase your sleeping altitude by no more than 300 to 500 m per night.
+3. Take a rest day after every 1,000 m gain, or about every 3 to 4 days.
+
+:::tip
+You can ride over a high pass and sleep lower. What matters most is the altitude where you sleep.
+:::
+
+### Look after your body
+
+1. Drink water often, even if you don't feel thirsty.
+2. Eat light, carbohydrate-rich meals.
+3. Avoid alcohol and sleeping pills at altitude.
+4. Don't ride when tired. Fatigue and altitude both reduce your reaction time.
+
+### Recognize symptoms
+
+Mild AMS usually shows as a headache with one or more of these: nausea, dizziness, tiredness, or poor sleep.
+
+| Condition | Typical signs | What to do |
+| --- | --- | --- |
+| Mild AMS | Headache, nausea, tiredness | Stop climbing. Rest, drink water, and wait for symptoms to ease. |
+| Worsening AMS | Symptoms get worse or don't improve with rest | Descend. Don't ride higher. |
+| **HACE** (swelling of the brain) | Confusion, loss of balance, severe headache | Descend immediately and get medical help. |
+| **HAPE** (fluid in the lungs) | Breathlessness at rest, persistent cough, chest tightness | Descend immediately and get medical help. |
+
+:::danger Emergency
+Confusion, loss of balance, or breathlessness at rest are medical emergencies. Descend and get medical help immediately. Don't ride if you're confused or unsteady. Ask someone else to drive you down.
+:::
+
+### Medicines
+
+Some riders use prescribed medicines to reduce the risk of AMS. Use any medicine only on a doctor's advice.
+
+### Result
+
+You are acclimatizing gradually, and you and your group know the warning signs and what to do.
+
+### Next step
+
+[Prepare your motorcycle](prepare-your-motorcycle.md)
+
+---
+
+## High-altitude motorcycle riding guide
+
+This guide helps you plan and ride a motorcycle trip above 3,000 m (about 10,000 ft). It covers the rider, the motorcycle, and the road.
+
+:::warning Not medical advice
+This is sample documentation written for a portfolio. It isn't a substitute for medical advice. Talk to a doctor before a high-altitude trip, especially if you have a heart, lung, or blood condition, or are pregnant.
+:::
+
+### Who this guide is for
+
+Riders with basic experience of touring who are planning their first trip to high mountain passes, such as Himalayan routes.
+
+### How to use this guide
+
+Follow the topics in order. Each topic is a task with prerequisites, steps, and a result you can check.
+
+1. [Plan your trip](plan-your-trip.mdx): Choose a route and build in buffer days.
+2. [Acclimatize](acclimatize.md): Reduce your risk of **acute mountain sickness**.
+3. [Prepare your motorcycle](prepare-your-motorcycle.md): Check the bike and pack the right kit.
+4. [Ride at altitude](ride-at-altitude.md): Adjust your riding to thin air, cold, and rough roads.
+5. [Troubleshooting](troubleshooting.md): Diagnose common problems on the road.
+
+To understand why, read [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+
+:::note Rider's note
+I wrote this guide from my own experience riding a 2022 Suzuki V-Strom SX over Baralacha La, Sinku La, and Umling La, combined with widely published guidance on acclimatization.
+:::
+
+---
+
+## Plan your trip
+
+Plan the trip around your **acclimatization** needs, not only the distance. Daily distance matters less than how fast you gain altitude.
+
+### Before you begin
+
+- You have a valid riding license and the motorcycle's registration and insurance documents.
+- You have an approximate route and travel season.
+
+### Plan the route
+
+1. List each overnight stop and its altitude.
+2. Mark the stops above 3,000 m.
+3. Check that your **sleeping altitude** doesn't rise by more than 300 to 500 m between consecutive nights above 3,000 m.
+4. Add a rest day after every 1,000 m of gain in sleeping altitude, or about every 3 to 4 days.
+5. Add one spare day for weather, landslides, or illness.
+
+### Check your altitude gain
+
+Enter your planned sleeping altitudes to see which nights rise too fast.
+
+### Check fuel and services
+
+1. Find the distance between fuel stations on each leg.
+2. Plan to carry spare fuel if any leg is longer than your safe range. Use a proper, sealed fuel container.
+3. Note where you can find mechanics, medical help, and mobile coverage.
+
+### Check permits and conditions
+
+1. Check the current permit and entry requirements for your route with official tourism sources.
+2. Check road and pass status before each day's ride.
+3. Choose a season with stable weather. Snow and heavy rain can close passes.
+
+### Result
+
+You have a day-by-day plan with altitudes, rest days, fuel stops, and a spare day.
+
+### Next step
+
+[Acclimatize](acclimatize.md)
+
+---
+
+## Prepare your motorcycle
+
+Thin air, cold, and rough roads put extra load on the motorcycle. Service it before the trip and carry the tools to fix common problems.
+
+### Before you begin
+
+- You have your owner's manual.
+- You know your motorcycle's engine type: **carburetor** or **fuel injection**.
+
+### Service the motorcycle
+
+1. Service the motorcycle 1 to 2 weeks before the trip, so you have time to ride it and check for problems.
+2. Replace the engine oil and filter, and the air filter.
+3. Check the chain or belt, sprockets, brake pads, brake fluid, and coolant.
+4. Check the battery. Cold weather reduces its output.
+5. Check tires for wear, cuts, and the correct pressure. Check pressure when the tires are cold.
+6. Check that all lights, the horn, and the clutch and brake levers work.
+
+### Understand how your engine type behaves
+
+- Carburetor engines run richer as the air thins, which can cause poor running and loss of power. Some riders adjust the jetting. Ask a mechanic familiar with your model.
+- Fuel-injected engines adjust the mixture automatically using sensors, but still lose power at altitude.
+
+:::info
+In both cases, expect less power as you climb. See [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+:::
+
+### Pack the kit
+
+| Category | Items |
+| --- | --- |
+| Tools | Basic toolkit, tire levers, puncture repair kit, tire pump or compressor, spare levers, spare fuses |
+| Spares | Clutch and throttle cables, spare tube if your tires use one, chain link, zip ties, insulating tape |
+| Recovery | Tow strap, small shovel or folding tool, flashlight or headlamp |
+| Rider | Layered clothing, waterproofs, warm gloves, sunglasses or tinted visor, sunscreen |
+| Safety | First aid kit, emergency contacts, offline maps, power bank |
+
+:::note Rider's note
+On my trip to Leh on a 2022 Suzuki V-Strom SX, the bike had not been serviced since my earlier Manali ride. At the highest passes it started normally but stalled at idle, and I had to keep the throttle up to keep it running. It ran normally again at lower altitude. Service the motorcycle before a trip, not after.
+:::
+
+### Result
+
+The motorcycle is serviced, you know how its engine responds to altitude, and your kit is packed.
+
+### Next step
+
+[Ride at altitude](ride-at-altitude.md)
+
+---
+
+## Ride at altitude
+
+Thin air, cold, and unpredictable surfaces change how you should ride. Ride at a pace that leaves you a safety margin.
+
+### Before you begin
+
+- Your motorcycle is prepared. See [Prepare your motorcycle](prepare-your-motorcycle.md).
+- You have checked the weather and road status for the day.
+
+### Start and pace the day
+
+1. Start early. Meltwater streams and weather are usually worse in the afternoon.
+2. Ride at a steady pace, and stop often to rest, drink water, and check how you feel.
+3. Plan to reach your overnight stop well before dark.
+
+### Manage reduced engine power
+
+1. Use a lower gear earlier than you would at sea level. The engine has less power in reserve.
+2. Keep the engine in its power band on climbs, and avoid lugging it in a high gear.
+3. Allow more distance for overtaking.
+
+### Manage cold and sun
+
+1. Wear layers, and add a windproof outer layer. Wind chill can be severe at speed.
+2. Keep your hands and feet warm. Cold reduces control of the levers.
+3. Use sunglasses or a tinted visor. Ultraviolet (UV) radiation is stronger at altitude, and glare from snow can be painful.
+
+### Cross water and rough surfaces
+
+1. Stop and check the depth and the bottom of a stream before you cross. Walk it if it's safe to do so.
+2. Cross at a steady pace in a low gear. Don't stop in the middle.
+3. On loose gravel or ice, brake early and use engine braking on descents.
+4. After a crossing, test your brakes with a short press as you ride.
+
+### Result
+
+You are riding within your limits and the motorcycle's reduced performance, and you know how to handle water, cold, and loose surfaces.
+
+### Next step
+
+If something goes wrong, see [Troubleshooting](troubleshooting.md).
+
+---
+
+## Troubleshooting
+
+Use this topic when something goes wrong on the road. For rider symptoms such as headache or confusion, see [Acclimatize](acclimatize.md) first.
+
+### Motorcycle problems
+
+| Problem | Likely cause | What to try |
+| --- | --- | --- |
+| Engine loses power on climbs | Thin air reduces oxygen for combustion | Use a lower gear and reduce load. This is expected, not a fault. |
+| Engine runs rough or stalls (carburetor) | Mixture too rich at altitude | Ask a mechanic about jetting. Keep the air filter clean. |
+| Engine starts but stalls at idle at the highest passes | Thin air makes idling unstable, even on a fuel-injected engine | Keep the revs slightly above idle with the throttle and avoid long idling. Before the trip, service the motorcycle and ask a mechanic to check the air filter, spark plug, and throttle body. The engine usually returns to normal at lower altitude. |
+| Engine won't start in the cold | Weak battery or thick oil | Warm the battery, check the kill switch and fuel, and try again. Don't flood the engine. |
+| Fuel runs out earlier than expected | Rough roads, low gears, and cold | Plan fuel stops with a margin, and carry spare fuel. |
+| Puncture | Sharp rocks or low pressure | Use your repair kit. Check tire pressure after repair. |
+| Brakes feel weak after a long descent | Brake overheating | Stop to let them cool. Use engine braking on later descents. |
+
+### Rider problems
+
+| Problem | What to do |
+| --- | --- |
+| Headache and tiredness | Rest, drink water, and don't go higher. |
+| Symptoms get worse | Descend. |
+| Confusion, loss of balance, or breathlessness at rest | Descend immediately and get medical help. See [Acclimatize](acclimatize.md). |
+
+### Get help
+
+1. Move the motorcycle to a safe place and make yourself visible.
+2. Share your location with your group or emergency contact.
+3. If you have no coverage, wait for other travelers or move to a point with coverage if it's safe.
+
+---
+
+## Portfolio samples
+
+The samples here show how I structure task-based guides, explain technical concepts, document APIs, and maintain docs-as-code workflows.
+
+All sample content here is original and written for this portfolio. It doesn't use any employer documentation or confidential material.
+
+### What you can explore
+
+| Sample | What it shows |
+| --- | --- |
+| [High-Altitude Riding Guide](guides/high-altitude-riding/index.md) | A task-based guide with prerequisites, steps, warnings, and troubleshooting, written on a topic I know from experience. |
+| [Concepts](concepts/how-altitude-affects-your-body-and-engine.md) | A concept page that explains the "why" behind the guide. |
+| [Trip Planner API](api/index.md) | A fictional REST API with authentication, an OpenAPI reference, release notes, and a migration guide. |
+| [Generated API reference](api-reference/trip-planner-api.info.mdx) | Endpoint pages and schemas generated from the OpenAPI file, with request and response examples. |
+| [Case study: onboarding](case-studies/consolidate-getting-started.md) | A before-and-after look at consolidating overlapping onboarding pages into one. |
+| [Case study: docs build and deployment](case-studies/docs-build-and-deployment.md) | How this site's content moves through CI, Vale, search indexing, and GitHub Pages publishing. |
+| [Case study: AI-assisted workflow](case-studies/ai-assisted-documentation-workflow.md) | A human-reviewed workflow for using AI to analyze source material and prepare drafts. |
+| [Case study: search records](case-studies/documentation-search-automation.md) | How a Node.js indexer turns Markdown sections into Algolia search records. |
+| [Case study: migration guide tooling](case-studies/documentation-tooling.md) | How shared MDX partials and source-specific screenshots keep migration guides consistent. |
+| [Reusing content in MDX](work-samples/mdx-content-reuse.mdx) | A small example that shares review steps across pages while keeping provider-specific context. |
+| [Glossary](reference/glossary.md) | A glossary generated by a script from terms used across the docs. |
+| [Docs tooling](reference/tooling.md) | The automation behind this site: glossary scripts, Algolia indexing with dev and production indexes, Vale linting, and CI. |
+| [Documentation standards](reference/documentation-standards.md) | The writing, API, accessibility, and maintenance standards used for these samples. |
+| [Work samples](work-samples.md) | Links to the public documentation sets I work on professionally. |
+
+### Skills demonstrated
+
+- Task-based, concept, and reference documentation
+- Information architecture and terminology management
+- OpenAPI-based API documentation, release notes, and migration guides
+- Docs-as-code: Git, CI/CD, linting with Vale, and static site generation with Docusaurus
+- Search automation with Algolia
+
+### Contact
+
+- LinkedIn: [in.linkedin.com/in/asheetjenaofficial](https://in.linkedin.com/in/asheetjenaofficial)
+
+---
+
+## Documentation standards
+
+These standards describe how I plan and maintain the original documentation samples in this portfolio. The site uses the Microsoft style package with a small set of documented exceptions in `.vale.ini`.
+
+### Audience and purpose
+
+- Start with the reader's task or question.
+- Identify prerequisites before steps that depend on them.
+- Put the information needed to act before background details.
+- Split content when readers have distinct goals; combine pages when repeated steps make a task harder to complete.
+
+### Language and structure
+
+- Use direct, specific language and address the reader as “you” when that makes instructions clearer.
+- Use sentence case for headings. Keep product names, API identifiers, and interface labels in their official form.
+- Use numbered steps for procedures and bullets for unordered options or facts.
+- Define a term before relying on it. Use one name for one concept throughout a page and across related pages.
+- Explain what a command or example does, and state any important assumptions beside it.
+- Use warnings only for information that can prevent an error, data loss, or an unsafe action.
+
+### API and code examples
+
+- Treat the OpenAPI file as the schema reference for the fictional Trip Planner API.
+- Keep endpoint paths, parameter names, status codes, request and response fields, and examples aligned between the OpenAPI file and the guide pages.
+- Include authentication and realistic success and error responses where they help the reader use the endpoint.
+- Mark fictional products, URLs, and credentials clearly. Never include working credentials or private product details.
+- Use code fences with a language label. Keep examples complete enough to understand, and use placeholders or environment variables for credentials.
+
+### Links, screenshots, and accessibility
+
+- Use descriptive link text that says where a link goes or what the reader will find.
+- Use relative Markdown links between documentation pages.
+- Add alternative text to informative images. Use empty alternative text for decorative images.
+- Keep screenshots focused on the task, readable at their displayed size, and free of sensitive data.
+- Don't rely on color alone to communicate a state or warning.
+
+### Maintenance
+
+- Update related pages and the OpenAPI definition in the same change when a documented contract changes.
+- Keep navigation and sidebar entries in sync with new or moved pages.
+- Run the build and documentation lint before submitting a change.
+- Review automated findings in context; the Vale configuration is advisory in CI today.
+
+### Contributing
+
+See the repository's [contribution guide](https://github.com/asheet23/portfolio/blob/main/CONTRIBUTING.md) for the local workflow and pull request checklist.
+
+---
+
+## Glossary
+
+[A](#letter-a) | [C](#letter-c) | [E](#letter-e) | [F](#letter-f) | [G](#letter-g) | [H](#letter-h) | [S](#letter-s)
+
+### A {#letter-a}
+
+- **acclimatization**: The process by which your body adjusts to lower oxygen levels at altitude, usually over several days.
+- **Activate your plan**: Enable billing for your account so you can start a deployment.
+- **acute mountain sickness**: A common altitude illness with headache, nausea, dizziness, and tiredness, usually caused by climbing too fast. Also called AMS.
+- **altitude profile**: In the Trip Planner API, the list of sleeping altitudes for a trip, with a warning on any night where the gain is above the recommended limit.
+- **API key**: A secret string that identifies your application when it calls the Trip Planner API. You send it in the X-API-Key header.
+
+### C {#letter-c}
+
+- **carburetor**: A device that mixes air and fuel for the engine. It doesn't sense air density, so the mixture becomes richer as altitude increases.
+- **Create an account**: Register with the service to get access to its features.
+
+### E {#letter-e}
+
+- **Example request**: A sample API call that shows the endpoint, headers, and request data to send.
+
+### F {#letter-f}
+
+- **fuel injection**: A system that sprays fuel into the engine and uses sensors to adjust the mixture automatically as air density changes.
+
+### G {#letter-g}
+
+- **Get your credentials**: Find the app ID and secret you need to configure the service.
+
+### H {#letter-h}
+
+- **HACE**: High-altitude cerebral edema: swelling of the brain caused by altitude. It's a medical emergency.
+- **HAPE**: High-altitude pulmonary edema: fluid in the lungs caused by altitude. It's a medical emergency.
+
+### S {#letter-s}
+
+- **sleeping altitude**: The altitude where you spend the night. It matters more for acclimatization than the highest point you cross during the day.
+- **stop**: In the Trip Planner API, an overnight location on a trip, with a name and a sleeping altitude in meters.
+
+---
+
+## Docs tooling
+
+This site is built with docs-as-code practices: content is Markdown in Git, and automation checks, builds, indexes, and publishes it.
+
+### Stack
+
+| Area | Tool |
+| --- | --- |
+| Static site generator | Docusaurus v3, TypeScript, MDX, and React components |
+| Version control | Git and GitHub, with pull requests |
+| Linting | Vale, using the Microsoft style package and custom rules |
+| Search | Algolia, with separate dev and production indexes |
+| CI/CD | GitHub Actions |
+| Glossary | Node.js scripts that extract, merge, and render terms |
+
+### MDX and React components
+
+Some pages are MDX files (`.mdx`) that embed React components:
+
+- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too fast.
+- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](../api/reference.mdx).
+
+### Generated API reference
+
+`static/openapi/trip-planner.yaml` is the source for the generated API pages in `docs/api-reference`. After changing the specification, run `npm run api:generate` to clear and regenerate those pages. Don't edit generated pages directly; update the OpenAPI file instead. The API is fictional, so the generated reference hides the request-send control.
+
+### LLM-readable documentation
+
+The `docusaurus-plugin-llms` plugin generates `llms.txt` and `llms-full.txt` in the site output during a production build. The files are assembled from the published docs and include the generated API reference. Individual Markdown copies aren't generated because the portfolio already publishes its docs as web pages.
+
+### Glossary pipeline
+
+Three scripts keep the [glossary](glossary.md) in sync with the content.
+
+| Script | What it does |
+| --- | --- |
+| `extract-glossary-terms.mjs` | Scans the docs for bold terms and writes candidate terms to `glossary/candidates.json`. |
+| `merge-glossary.mjs` | Adds new candidates to `glossary/glossary.json` with an empty definition, and never overwrites existing definitions. |
+| `build-glossary-page.mjs` | Generates the glossary page with A-Z navigation from terms that have definitions. |
+
+```bash
+npm run glossary:extract
+npm run glossary:merge
+# Fill in definitions for new terms in glossary/glossary.json, then:
+npm run glossary:build
+```
+
+`npm run build` always regenerates the glossary page first.
+
+### Search indexing
+
+`scripts/algolia-index.mjs` converts each docs page into search records (one per heading) in the DocSearch format and uploads them to Algolia. The site's search box reads the same index.
+
+- `npm run search:dry-run` writes `search-records.json` and uploads nothing.
+- `npm run search:dev` uploads to the `<prefix>_dev` index.
+- `npm run search:prod` uploads to the `<prefix>_prod` index.
+
+The script replaces the index atomically, so searches never see a half-built index. Production builds search the `_prod` index, and local builds search the `_dev` index. Credentials come from environment variables. See `.env.example`.
+
+### Linting
+
+Vale checks the docs against the Microsoft style package and the custom rules in `styles/Portfolio`. The config shows warnings and errors, and skips suggestions.
+
+Three Microsoft rules are turned off on purpose, and the reasons are in `.vale.ini`:
+
+| Rule | Why it's off |
+| --- | --- |
+| `FirstPerson` | A portfolio is written in my own voice. |
+| `HeadingAcronyms` | Terms such as API and MDX are what developers search for in headings. |
+| `GeneralURL` | The audience is developers, so "URL" is the correct term. |
+
+```bash
+vale sync
+npm run lint:docs
+```
+
+### CI/CD
+
+- **Pull requests:** build the site, run Vale, and update the dev search index when the Algolia configuration and required secrets are available.
+- **Pushes to `main`:** build the site, update the production search index when configured, and publish the build to the `gh-pages` branch for GitHub Pages.
+
+See the [docs build and deployment case study](../case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](documentation-standards.md) for the contribution checklist.
+
+---
+
+## Reusing content in MDX
+
+When several guides explain the same task, shared content can keep instructions consistent. Keep the shared passage small and pass in the details that change. Keep genuinely different instructions on their own pages.
+
+### Shared review steps
+
+The partial supplies the same review checklist to both provider examples:
+
+```mdx
+Review the generated configuration for **{props.source}**:
+
+1. Confirm that the project and build settings match the source workflow.
+2. Replace any placeholder steps with commands that work in the target environment.
+3. Add protected values through the product's approved secret-handling process.
+4. Run the migrated build and resolve any remaining differences before enabling it.
+```
+
+### Use it in two guides
+
+Each guide imports the same partial and provides its own source label:
+
+```mdx
+import ReviewMigration from './_partials/_review-migration.mdx';
+
+## Review the Example CI A migration
+
+<ReviewMigration source="Example CI A" />
+```
+
+```mdx
+import ReviewMigration from './_partials/_review-migration.mdx';
+
+## Review the Example CI B migration
+
+<ReviewMigration source="Example CI B" />
+```
+
+This page renders the shared partial twice:
+
+#### Example CI A
+
+Review the generated configuration for **{props.source}**:
+
+1. Confirm that the project and build settings match the source workflow.
+2. Replace any placeholder steps with commands that work in the target environment.
+3. Add protected values through the product's approved secret-handling process.
+4. Run the migrated build and resolve any remaining differences before enabling it.
+
+#### Example CI B
+
+Review the generated configuration for **{props.source}**:
+
+1. Confirm that the project and build settings match the source workflow.
+2. Replace any placeholder steps with commands that work in the target environment.
+3. Add protected values through the product's approved secret-handling process.
+4. Run the migrated build and resolve any remaining differences before enabling it.
+
+### What to keep page-specific
+
+Provider-specific mappings, warnings, screenshots, and prerequisites stay with the guide they describe. Shared content should have one clear owner and should be reviewed in the context of every page that imports it.
+
+Keep headings in the guide instead of inside the partial. Imported Markdown headings aren't included in the importing page's table of contents. [Docusaurus MDX guidance](https://docusaurus.io/docs/markdown-features/react)
+
+---
+
+## Work samples
+
+This page combines a neutral portfolio sample with links to public professional documentation.
+
+### Portfolio sample
+
+- [MDX content reuse](work-samples/mdx-content-reuse.mdx): A neutral example of sharing migration steps while keeping provider-specific content separate.
+
+### Professional documentation
+
+The documentation below is written and maintained by me as a Technical Writer at GrapeCity India. It's separate from the sample content in this portfolio.
+
+| Product | Description | My role | Link |
+| --- | --- | --- | --- |
+| BuildNinja | A self-hosted CI/CD platform | Documentation from scratch: information architecture, authoring, Docusaurus engineering, search automation, and publishing | [BuildNinja documentation](https://www.buildninja.io/docs/overview) |
+| kenzoAI | An LLM-powered developer-intelligence service that powers BuildNinja AI | Documentation from scratch for model tiers, credit-based usage, and BuildNinja integration | [kenzoAI documentation](https://kenzoai.buildninja.io/docs/overview/) |
+
+:::note
+The scripts and tooling on this site are rebuilt from scratch on neutral sample content. They don't contain employer code, content, or credentials.
+:::

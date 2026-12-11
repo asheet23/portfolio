@@ -1,0 +1,33 @@
+# Asheet Jena Documentation
+
+> Technical writing portfolio with developer documentation, API references, guides, and docs-as-code examples.
+
+This file contains links to documentation sections following the llmstxt.org standard.
+
+## Table of Contents
+
+- [About](https://asheet23.github.io/portfolio/docs/about.md): About Asheet Jena, a technical writer focused on developer documentation, APIs, and docs-as-code.
+- [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md): Authenticate requests to the fictional Trip Planner API with an API key sent in the X-API-Key header.
+- [Trip Planner API (sample)](https://asheet23.github.io/portfolio/docs/api.md): Overview and quick start for the fictional Trip Planner API used to demonstrate practical REST API documentation.
+- [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md): Step-by-step guide to update your integration from Trip Planner API v1 to v2.
+- [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md): Endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors.
+- [Release notes](https://asheet23.github.io/portfolio/docs/api/release-notes.md): Release notes for the Trip Planner API.
+- [AI-assisted documentation workflow](https://asheet23.github.io/portfolio/docs/case-studies/ai-assisted-documentation-workflow.md): A human-reviewed workflow for using AI to analyze source material and prepare documentation drafts.
+- [Case study - Consolidating onboarding pages](https://asheet23.github.io/portfolio/docs/case-studies/consolidate-getting-started.md): A before-and-after case study of merging three overlapping onboarding pages into one task-based Getting Started page.
+- [Case study - Building and publishing this documentation site](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md): How this portfolio's documentation moves from Markdown changes through CI, linting, search indexing, and GitHub Pages deployment.
+- [Case study - Building documentation search records](https://asheet23.github.io/portfolio/docs/case-studies/documentation-search-automation.md): How a Node.js indexer turns Markdown and MDX sections into Algolia search records for this portfolio.
+- [Case study - Scaling migration guides with MDX](https://asheet23.github.io/portfolio/docs/case-studies/documentation-tooling.md): How shared MDX partials and source-specific screenshots support consistent migration guides.
+- [Case studies](https://asheet23.github.io/portfolio/docs/case-studies.md): Selected case studies on documentation design, search, tooling, and AI-assisted workflows.
+- [How altitude affects your body and engine](https://asheet23.github.io/portfolio/docs/concepts/how-altitude-affects-your-body-and-engine.md): Explains how lower air pressure at altitude affects the body and a motorcycle engine, and what that means for riders.
+- [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md): Reduce your risk of acute mountain sickness with a gradual ascent, hydration, and early recognition of symptoms.
+- [High-altitude motorcycle riding guide](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding.md): A practical guide to planning, preparing for, and riding a motorcycle at high altitude.
+- [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md): Choose a route, build in acclimatization days, and prepare the paperwork for a high-altitude motorcycle trip.
+- [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md): Service the motorcycle, check key systems, and pack a tool and spares kit for high-altitude riding.
+- [Ride at altitude](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/ride-at-altitude.md): Adjust your riding for reduced engine power, cold weather, river crossings, and rough high-altitude roads.
+- [Troubleshooting](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/troubleshooting.md): Diagnose and fix common motorcycle and rider problems during high-altitude trips.
+- [Portfolio samples](https://asheet23.github.io/portfolio/docs/intro.md): Original documentation samples by Asheet Jena, including task-based guides, concept pages, an API reference, and docs-as-code tooling.
+- [Documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md): Writing, API, visual, and maintenance standards used for the sample documentation in this portfolio.
+- [Glossary](https://asheet23.github.io/portfolio/docs/reference/glossary.md): Definitions of the terms used in this portfolio's guides and API documentation.
+- [Docs tooling](https://asheet23.github.io/portfolio/docs/reference/tooling.md): How this portfolio site is built, linted, searched, and deployed using docs-as-code practices.
+- [Reusing content in MDX](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md): A small MDX example that shares migration review steps while keeping provider-specific context on each page.
+- [Work samples](https://asheet23.github.io/portfolio/docs/work-samples.md): Links to portfolio samples and public documentation sets Asheet Jena works on professionally.

@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkdocs_portfolio)?globalThis.webpackChunkdocs_portfolio:globalThis.webpackChunkdocs_portfolio=[]).push([[957],{40936(o){o.exports=JSON.parse('{"name":"docusaurus-theme-search-algolia","id":"default"}')}}]);

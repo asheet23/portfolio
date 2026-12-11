@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkdocs_portfolio)?self.webpackChunkdocs_portfolio:self.webpackChunkdocs_portfolio=[]).push([[235],{8552(o){o.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);

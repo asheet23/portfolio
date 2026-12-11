@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkdocs_portfolio)?globalThis.webpackChunkdocs_portfolio:globalThis.webpackChunkdocs_portfolio=[]).push([[1235],{88552(o){o.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);

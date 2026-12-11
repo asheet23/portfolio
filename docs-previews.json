@@ -1,0 +1,146 @@
+{
+  "/docs/about": {
+    "title": "About",
+    "excerpt": "About Asheet Jena, a technical writer focused on developer documentation, APIs, and docs-as-code."
+  },
+  "/docs/api/authentication": {
+    "title": "Authentication",
+    "excerpt": "Authenticate requests to the fictional Trip Planner API with an API key sent in the X-API-Key header."
+  },
+  "/docs/api": {
+    "title": "Trip Planner API (sample)",
+    "excerpt": "Overview and quick start for the fictional Trip Planner API used to demonstrate practical REST API documentation."
+  },
+  "/docs/api/migrate-v1-to-v2": {
+    "title": "Migrate from v1 to v2",
+    "excerpt": "Step-by-step guide to update your integration from Trip Planner API v1 to v2."
+  },
+  "/docs/api/reference": {
+    "title": "API reference",
+    "excerpt": "Endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors."
+  },
+  "/docs/api/release-notes": {
+    "title": "Release notes",
+    "excerpt": "Release notes for the Trip Planner API."
+  },
+  "/docs/api-reference/create-trip": {
+    "title": "Create a trip",
+    "excerpt": "Reference page for Create a trip in the sample Trip Planner API."
+  },
+  "/docs/api-reference/get-altitude-profile": {
+    "title": "Get the altitude profile of a trip",
+    "excerpt": "Returns the sleeping altitude for each night and flags nights where the gain is above the recommended limit."
+  },
+  "/docs/api-reference/get-trip": {
+    "title": "Get a trip",
+    "excerpt": "Reference page for Get a trip in the sample Trip Planner API."
+  },
+  "/docs/api-reference/list-trips": {
+    "title": "List trips",
+    "excerpt": "Reference page for List trips in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/altitudeprofile": {
+    "title": "AltitudeProfile",
+    "excerpt": "Reference page for AltitudeProfile in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/error": {
+    "title": "Error",
+    "excerpt": "Reference page for Error in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/stop": {
+    "title": "Stop",
+    "excerpt": "Reference page for Stop in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/trip": {
+    "title": "Trip",
+    "excerpt": "Reference page for Trip in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/tripinput": {
+    "title": "TripInput",
+    "excerpt": "Reference page for TripInput in the sample Trip Planner API."
+  },
+  "/docs/api-reference/schemas/triplist": {
+    "title": "TripList",
+    "excerpt": "Reference page for TripList in the sample Trip Planner API."
+  },
+  "/docs/api-reference/trip-planner-api": {
+    "title": "Trip Planner API",
+    "excerpt": "A fictional API for planning motorcycle trips with altitude awareness."
+  },
+  "/docs/case-studies/ai-assisted-documentation-workflow": {
+    "title": "AI-assisted documentation workflow",
+    "excerpt": "A human-reviewed workflow for using AI to analyze source material and prepare documentation drafts."
+  },
+  "/docs/case-studies/consolidate-getting-started": {
+    "title": "Case study - Consolidating onboarding pages",
+    "excerpt": "A before-and-after case study of merging three overlapping onboarding pages into one task-based Getting Started page."
+  },
+  "/docs/case-studies/docs-build-and-deployment": {
+    "title": "Case study - Building and publishing this documentation site",
+    "excerpt": "How this portfolio's documentation moves from Markdown changes through CI, linting, search indexing, and GitHub Pages deployment."
+  },
+  "/docs/case-studies/documentation-search-automation": {
+    "title": "Case study - Building documentation search records",
+    "excerpt": "How a Node.js indexer turns Markdown and MDX sections into Algolia search records for this portfolio."
+  },
+  "/docs/case-studies/documentation-tooling": {
+    "title": "Case study - Scaling migration guides with MDX",
+    "excerpt": "How shared MDX partials and source-specific screenshots support consistent migration guides."
+  },
+  "/docs/case-studies": {
+    "title": "Case studies",
+    "excerpt": "Selected case studies on documentation design, search, tooling, and AI-assisted workflows."
+  },
+  "/docs/concepts/how-altitude-affects-your-body-and-engine": {
+    "title": "How altitude affects your body and engine",
+    "excerpt": "Explains how lower air pressure at altitude affects the body and a motorcycle engine, and what that means for riders."
+  },
+  "/docs/guides/high-altitude-riding/acclimatize": {
+    "title": "Acclimatize",
+    "excerpt": "Reduce your risk of acute mountain sickness with a gradual ascent, hydration, and early recognition of symptoms."
+  },
+  "/docs/guides/high-altitude-riding": {
+    "title": "High-altitude motorcycle riding guide",
+    "excerpt": "A practical guide to planning, preparing for, and riding a motorcycle at high altitude."
+  },
+  "/docs/guides/high-altitude-riding/plan-your-trip": {
+    "title": "Plan your trip",
+    "excerpt": "Choose a route, build in acclimatization days, and prepare the paperwork for a high-altitude motorcycle trip."
+  },
+  "/docs/guides/high-altitude-riding/prepare-your-motorcycle": {
+    "title": "Prepare your motorcycle",
+    "excerpt": "Service the motorcycle, check key systems, and pack a tool and spares kit for high-altitude riding."
+  },
+  "/docs/guides/high-altitude-riding/ride-at-altitude": {
+    "title": "Ride at altitude",
+    "excerpt": "Adjust your riding for reduced engine power, cold weather, river crossings, and rough high-altitude roads."
+  },
+  "/docs/guides/high-altitude-riding/troubleshooting": {
+    "title": "Troubleshooting",
+    "excerpt": "Diagnose and fix common motorcycle and rider problems during high-altitude trips."
+  },
+  "/docs/intro": {
+    "title": "Portfolio samples",
+    "excerpt": "Original documentation samples by Asheet Jena, including task-based guides, concept pages, an API reference, and docs-as-code tooling."
+  },
+  "/docs/reference/documentation-standards": {
+    "title": "Documentation standards",
+    "excerpt": "Writing, API, visual, and maintenance standards used for the sample documentation in this portfolio."
+  },
+  "/docs/reference/glossary": {
+    "title": "Glossary",
+    "excerpt": "Definitions of the terms used in this portfolio's guides and API documentation."
+  },
+  "/docs/reference/tooling": {
+    "title": "Docs tooling",
+    "excerpt": "How this portfolio site is built, linted, searched, and deployed using docs-as-code practices."
+  },
+  "/docs/work-samples/mdx-content-reuse": {
+    "title": "Reusing content in MDX",
+    "excerpt": "A small MDX example that shares migration review steps while keeping provider-specific context on each page."
+  },
+  "/docs/work-samples": {
+    "title": "Work samples",
+    "excerpt": "Links to portfolio samples and public documentation sets Asheet Jena works on professionally."
+  }
+}
