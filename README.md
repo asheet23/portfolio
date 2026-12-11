@@ -13,7 +13,8 @@ All content is original and written for this portfolio. It contains no employer 
 | `docs/guides/high-altitude-riding/` | A task-based guide for planning and riding a motorcycle at high altitude |
 | `docs/concepts/` | A concept page explaining how altitude affects the rider and the engine |
 | `docs/api/` and `static/openapi/` | A fictional Trip Planner API, including authentication, API reference, release notes, migration guide, and OpenAPI file |
-| `docs/case-studies/` | A before-and-after case study on consolidating onboarding pages |
+| `docs/case-studies/` | Case studies on onboarding information architecture and the site's CI/CD workflow |
+| `docs/reference/documentation-standards.md`, `CONTRIBUTING.md` | Writing standards and the docs-as-code contribution checklist |
 | `docs/reference/` | The generated glossary and a page describing the documentation tooling |
 | `src/components/` | React components used in MDX pages (an altitude checker and a base-URL-aware static link) |
 | `scripts/` | Glossary pipeline and Algolia indexing scripts (Node.js) |
@@ -114,6 +115,10 @@ GitHub Pages must be configured to deploy from the `gh-pages` branch, using the 
 ## Professional work samples
 
 My professional documentation is separate from this repository. See the [Work samples](docs/work-samples.md) page.
+
+## Contribution guide
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull request checklist. The published [documentation standards](docs/reference/documentation-standards.md) describe the writing, API, accessibility, and maintenance conventions.
 
 ## License
 

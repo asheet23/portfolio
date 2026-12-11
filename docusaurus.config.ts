@@ -112,11 +112,21 @@ const config: Config = {
       title: 'Asheet Jena',
       items: [
         { type: 'docSidebar', sidebarId: 'mainSidebar', position: 'left', label: 'Documentation' },
-        { to: '/docs/case-studies/consolidate-getting-started', label: 'Case study', position: 'left' },
+        { to: '/docs/case-studies', label: 'Case studies', position: 'left' },
         { to: '/docs/about', label: 'About', position: 'left' },
         { to: '/docs/work-samples', label: 'Work samples', position: 'left' },
-        { href: 'https://in.linkedin.com/in/asheetjenaofficial', label: 'LinkedIn', position: 'right' },
-        { href: `https://github.com/${GITHUB_USER}/${REPO}`, label: 'GitHub', position: 'right' },
+        {
+          href: 'https://in.linkedin.com/in/asheetjenaofficial',
+          label: 'LinkedIn',
+          position: 'right',
+          className: 'portfolioSocialLink portfolioSocialLink--linkedin',
+        },
+        {
+          href: `https://github.com/${GITHUB_USER}/${REPO}`,
+          label: 'GitHub',
+          position: 'right',
+          className: 'portfolioSocialLink portfolioSocialLink--github',
+        },
       ],
     },
     footer: {

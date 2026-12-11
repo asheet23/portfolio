@@ -2,62 +2,71 @@
 id: index
 title: Trip Planner API (sample)
 sidebar_label: Overview
-description: Overview of the fictional Trip Planner API, used in this portfolio to demonstrate API documentation.
+description: Overview and quick start for the fictional Trip Planner API used to demonstrate practical REST API documentation.
 ---
 
 # Trip Planner API (sample)
 
 :::info Fictional API
-The Trip Planner API is invented for this portfolio. The endpoints, URLs, and keys don't exist. It demonstrates how I document REST APIs.
+The Trip Planner API is invented for this portfolio. Its endpoints, URLs, and keys don't exist. This sample demonstrates how I document a REST API.
 :::
 
-The Trip Planner API lets you create motorcycle trips and check whether your planned sleeping altitudes rise too fast.
+The Trip Planner API lets you create motorcycle trips and check whether the planned sleeping altitudes exceed the recommended altitude-gain limit.
 
 ## What you can do
 
 - Create and retrieve trips.
-- Get an **altitude profile** that flags nights where the gain is above the recommended limit.
+- List trips with cursor-based pagination.
+- Get an altitude profile that flags nights where the gain is above the API's recommended limit.
 
-## Base URL
+## Base URL and authentication
+
+All endpoints use this base URL:
 
 ```text
 https://api.example.com/v2
 ```
 
-## Quick start
+Send your API key in the `X-API-Key` header. See [Authentication](authentication.md) for key handling and error responses.
 
-1. [Authenticate](authentication.md) with your API key.
-2. Create a trip:
+## Create a trip
 
-   ```bash
-   curl -X POST https://api.example.com/v2/trips \
-     -H "X-API-Key: $TRIP_API_KEY" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "name": "Spiti loop",
-       "stops": [
-         { "name": "Shimla", "elevation_m": 2200 },
-         { "name": "Kalpa", "elevation_m": 2670 },
-         { "name": "Kaza", "elevation_m": 3800 }
-       ]
-     }'
-   ```
+The following example creates a trip with two overnight stops. Set `TRIP_API_KEY` in your shell before running the command.
 
-   The response contains the new trip and its `id`:
+```bash
+curl -X POST https://api.example.com/v2/trips \
+  -H "X-API-Key: $TRIP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Spiti loop",
+    "stops": [
+      { "name": "Kalpa", "elevation_m": 2670 },
+      { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+    ]
+  }'
+```
 
-   ```json
-   { "id": "trip_8f2a", "name": "Spiti loop", "stops": [ ... ], "created_at": "2026-12-01T09:30:00Z" }
-   ```
+A successful request returns `201 Created` and the new trip:
 
-3. Get the altitude profile for the trip using the returned `id`:
+```json
+{
+  "id": "trip_8f2a",
+  "name": "Spiti loop",
+  "stops": [
+    { "name": "Kalpa", "elevation_m": 2670 },
+    { "name": "Kaza", "elevation_m": 3800, "notes": "Rest day here" }
+  ],
+  "created_at": "2026-12-01T09:30:00Z"
+}
+```
 
-   ```bash
-   curl https://api.example.com/v2/trips/trip_8f2a/altitude-profile \
-     -H "X-API-Key: $TRIP_API_KEY"
-   ```
+## Check the altitude profile
 
-## Next steps
+Use the returned trip ID to request the altitude profile:
 
-- [API reference](reference.mdx)
-- [Release notes](release-notes.md)
-- [Migrate from v1 to v2](migrate-v1-to-v2.md)
+```bash
+curl https://api.example.com/v2/trips/trip_8f2a/altitude-profile \
+  -H "X-API-Key: $TRIP_API_KEY"
+```
+
+The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](reference.mdx) for endpoint details and [Release notes](release-notes.md) for version history.

@@ -4,7 +4,12 @@ const sidebars = {
   mainSidebar: [
     'intro',
     'about',
-    'work-samples',
+    {
+      type: 'category',
+      label: 'Work samples',
+      link: { type: 'doc', id: 'work-samples' },
+      items: ['work-samples/mdx-content-reuse'],
+    },
     {
       type: 'category',
       label: 'High-Altitude Riding Guide',
@@ -31,10 +36,18 @@ const sidebars = {
     {
       type: 'category',
       label: 'Case studies',
-      items: ['case-studies/consolidate-getting-started'],
+      link: { type: 'doc', id: 'case-studies/case-studies' },
+      items: [
+        'case-studies/consolidate-getting-started',
+        'case-studies/docs-build-and-deployment',
+        'case-studies/ai-assisted-documentation-workflow',
+        'case-studies/documentation-search-automation',
+        'case-studies/documentation-tooling',
+      ],
     },
     'reference/glossary',
     'reference/tooling',
+    'reference/documentation-standards',
   ],
 };
 
