@@ -22,7 +22,7 @@ All endpoints use this base URL:
 https://api.example.com/v2
 ```
 
-Send your API key in the `X-API-Key` header. See [Authentication](authentication.md) for key handling and error responses.
+Send your API key in the `X-API-Key` header. See [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md) for key handling and error responses.
 
 ## Create a trip
 
@@ -64,4 +64,4 @@ curl https://api.example.com/v2/trips/trip_8f2a/altitude-profile \
   -H "X-API-Key: $TRIP_API_KEY"
 ```
 
-The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](reference.mdx) for endpoint details and [Release notes](release-notes.md) for version history.
+The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md) for endpoint details and [Release notes](https://asheet23.github.io/portfolio/docs/api/release-notes.md) for version history.

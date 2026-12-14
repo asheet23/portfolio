@@ -38,4 +38,4 @@ The repository doesn't track search success or reader behavior, so this case stu
 ## Explore the implementation
 
 - [Search indexer source](https://github.com/asheet23/portfolio/blob/main/scripts/algolia-index.mjs)
-- [Docs build and deployment](./docs-build-and-deployment.md)
+- [Docs build and deployment](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md)

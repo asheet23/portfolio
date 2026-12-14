@@ -19,8 +19,8 @@ This site is built with docs-as-code practices: content is Markdown in Git, and 
 
 Some pages are MDX files (`.mdx`) that embed React components:
 
-- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too fast.
-- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](../api/reference.mdx).
+- `AltitudeChecker` is an interactive planner on [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md). It flags nights where the sleeping altitude rises too fast.
+- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md).
 
 ## Generated API reference
 
@@ -32,7 +32,7 @@ The `docusaurus-plugin-llms` plugin generates `llms.txt` and `llms-full.txt` in 
 
 ## Glossary pipeline
 
-Three scripts keep the [glossary](glossary.md) in sync with the content.
+Three scripts keep the [glossary](https://asheet23.github.io/portfolio/docs/reference/glossary.md) in sync with the content.
 
 | Script | What it does |
 | --- | --- |
@@ -81,4 +81,4 @@ npm run lint:docs
 - **Pull requests:** build the site, run Vale, and update the dev search index when the Algolia configuration and required secrets are available.
 - **Pushes to `main`:** build the site, update the production search index when configured, and publish the build to the `gh-pages` branch for GitHub Pages.
 
-See the [docs build and deployment case study](../case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](documentation-standards.md) for the contribution checklist.
+See the [docs build and deployment case study](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md) for the contribution checklist.

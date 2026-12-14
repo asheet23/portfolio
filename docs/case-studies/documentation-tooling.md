@@ -38,4 +38,4 @@ The public documentation doesn't provide measurements for authoring time or supp
 
 - [Migration guide](https://www.buildninja.io/docs/migration-guide)
 - [Migration reference](https://www.buildninja.io/docs/migration-guide/migration-reference)
-- [Neutral MDX content-reuse example](../work-samples/mdx-content-reuse.mdx)
+- [Neutral MDX content-reuse example](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md)

@@ -6,7 +6,7 @@ Thin air, cold, and unpredictable surfaces change how you should ride. Ride at a
 
 ## Before you begin
 
-- Your motorcycle is prepared. See [Prepare your motorcycle](prepare-your-motorcycle.md).
+- Your motorcycle is prepared. See [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md).
 - You have checked the weather and road status for the day.
 
 ## Start and pace the day
@@ -40,4 +40,4 @@ You are riding within your limits and the motorcycle's reduced performance, and 
 
 ## Next step
 
-If something goes wrong, see [Troubleshooting](troubleshooting.md).
+If something goes wrong, see [Troubleshooting](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/troubleshooting.md).

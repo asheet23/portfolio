@@ -4,7 +4,7 @@
 
 The full machine-readable definition is in the OpenAPI file.
 
-All endpoints use `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](authentication.md). The API and examples are fictional.
+All endpoints use `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md). The API and examples are fictional.
 
 ## List trips
 

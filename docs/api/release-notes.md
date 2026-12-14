@@ -21,7 +21,7 @@
 
 - `GET /trips` now returns trips in a stable order.
 
-See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+See [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md).
 
 ## 1.4.0
 

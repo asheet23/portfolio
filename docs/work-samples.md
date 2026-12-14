@@ -6,7 +6,7 @@ This page combines a neutral portfolio sample with links to public professional 
 
 ## Portfolio sample
 
-- [MDX content reuse](work-samples/mdx-content-reuse.mdx): A neutral example of sharing migration steps while keeping provider-specific content separate.
+- [MDX content reuse](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md): A neutral example of sharing migration steps while keeping provider-specific content separate.
 
 ## Professional documentation
 

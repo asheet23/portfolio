@@ -20,7 +20,7 @@ I work across the full documentation lifecycle: learning how a product works, or
 
 ### Professional work
 
-See [professional work samples](work-samples.md) for published documentation for BuildNinja and kenzoAI.
+See [professional work samples](https://asheet23.github.io/portfolio/docs/work-samples.md) for published documentation for BuildNinja and kenzoAI.
 
 The examples elsewhere in this portfolio use fictional products and original content. They don't reproduce employer documentation, code, or confidential information.
 
@@ -70,7 +70,7 @@ Both errors return a JSON body with a `code` and a `message`, for example:
 ```
 
 :::warning
-API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md).
 :::
 
 ---
@@ -97,7 +97,7 @@ All endpoints use this base URL:
 https://api.example.com/v2
 ```
 
-Send your API key in the `X-API-Key` header. See [Authentication](authentication.md) for key handling and error responses.
+Send your API key in the `X-API-Key` header. See [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md) for key handling and error responses.
 
 ### Create a trip
 
@@ -139,7 +139,7 @@ curl https://api.example.com/v2/trips/trip_8f2a/altitude-profile \
   -H "X-API-Key: $TRIP_API_KEY"
 ```
 
-The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](reference.mdx) for endpoint details and [Release notes](release-notes.md) for version history.
+The response includes each stop's elevation and a warning when the gain is above the recommended limit. See the [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md) for endpoint details and [Release notes](https://asheet23.github.io/portfolio/docs/api/release-notes.md) for version history.
 
 ---
 
@@ -197,7 +197,7 @@ If every call returns a `2xx` status, your migration is complete.
 
 The full machine-readable definition is in the OpenAPI file.
 
-All endpoints use `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](authentication.md). The API and examples are fictional.
+All endpoints use `https://api.example.com/v2` and require the `X-API-Key` header. See [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md). The API and examples are fictional.
 
 ### List trips
 
@@ -352,7 +352,7 @@ See the OpenAPI file for the complete schema and response definitions.
 
 - `GET /trips` now returns trips in a stable order.
 
-See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+See [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md).
 
 ### 1.4.0
 
@@ -542,8 +542,8 @@ The workflow connects content design with the engineering steps that maintain a 
 
 ### Explore the implementation
 
-- [Docs tooling](../reference/tooling.md)
-- [Documentation standards](../reference/documentation-standards.md)
+- [Docs tooling](https://asheet23.github.io/portfolio/docs/reference/tooling.md)
+- [Documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md)
 - [CI workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/ci.yml)
 - [Deployment workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/deploy.yml)
 
@@ -587,7 +587,7 @@ The repository doesn't track search success or reader behavior, so this case stu
 ### Explore the implementation
 
 - [Search indexer source](https://github.com/asheet23/portfolio/blob/main/scripts/algolia-index.mjs)
-- [Docs build and deployment](./docs-build-and-deployment.md)
+- [Docs build and deployment](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md)
 
 ---
 
@@ -629,7 +629,7 @@ The public documentation doesn't provide measurements for authoring time or supp
 
 - [Migration guide](https://www.buildninja.io/docs/migration-guide)
 - [Migration reference](https://www.buildninja.io/docs/migration-guide/migration-reference)
-- [Neutral MDX content-reuse example](../work-samples/mdx-content-reuse.mdx)
+- [Neutral MDX content-reuse example](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md)
 
 ---
 
@@ -647,7 +647,7 @@ As you climb, the air pressure drops. The proportion of oxygen in the air stays 
 
 With less oxygen available, your body increases your breathing rate and heart rate. Over days, it makes other changes, such as producing more red blood cells. This process is **acclimatization**.
 
-If you climb faster than your body can adjust, you can develop **acute mountain sickness** (AMS). Rapid ascent is the main risk factor, which is why [the guide](../guides/high-altitude-riding/acclimatize.md) focuses on gradual gains in sleeping altitude.
+If you climb faster than your body can adjust, you can develop **acute mountain sickness** (AMS). Rapid ascent is the main risk factor, which is why [the guide](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md) focuses on gradual gains in sleeping altitude.
 
 ### What happens to the engine
 
@@ -666,8 +666,8 @@ An internal combustion engine needs air and fuel in the right ratio. At altitude
 
 ### Related topics
 
-- [Acclimatize](../guides/high-altitude-riding/acclimatize.md)
-- [Prepare your motorcycle](../guides/high-altitude-riding/prepare-your-motorcycle.md)
+- [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md)
+- [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md)
 
 ---
 
@@ -677,7 +677,7 @@ An internal combustion engine needs air and fuel in the right ratio. At altitude
 
 ### Before you begin
 
-- You have a day-by-day plan from [Plan your trip](plan-your-trip.mdx).
+- You have a day-by-day plan from [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md).
 - You have talked to a doctor about your health and any medicines.
 
 ### Ascend gradually
@@ -722,7 +722,7 @@ You are acclimatizing gradually, and you and your group know the warning signs a
 
 ### Next step
 
-[Prepare your motorcycle](prepare-your-motorcycle.md)
+[Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md)
 
 ---
 
@@ -742,13 +742,13 @@ Riders with basic experience of touring who are planning their first trip to hig
 
 Follow the topics in order. Each topic is a task with prerequisites, steps, and a result you can check.
 
-1. [Plan your trip](plan-your-trip.mdx): Choose a route and build in buffer days.
-2. [Acclimatize](acclimatize.md): Reduce your risk of **acute mountain sickness**.
-3. [Prepare your motorcycle](prepare-your-motorcycle.md): Check the bike and pack the right kit.
-4. [Ride at altitude](ride-at-altitude.md): Adjust your riding to thin air, cold, and rough roads.
-5. [Troubleshooting](troubleshooting.md): Diagnose common problems on the road.
+1. [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md): Choose a route and build in buffer days.
+2. [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md): Reduce your risk of **acute mountain sickness**.
+3. [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md): Check the bike and pack the right kit.
+4. [Ride at altitude](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/ride-at-altitude.md): Adjust your riding to thin air, cold, and rough roads.
+5. [Troubleshooting](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/troubleshooting.md): Diagnose common problems on the road.
 
-To understand why, read [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+To understand why, read [How altitude affects your body and engine](https://asheet23.github.io/portfolio/docs/concepts/how-altitude-affects-your-body-and-engine.md).
 
 :::note Rider's note
 I wrote this guide from my own experience riding a 2022 Suzuki V-Strom SX over Baralacha La, Sinku La, and Umling La, combined with widely published guidance on acclimatization.
@@ -795,7 +795,7 @@ You have a day-by-day plan with altitudes, rest days, fuel stops, and a spare da
 
 ### Next step
 
-[Acclimatize](acclimatize.md)
+[Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md)
 
 ---
 
@@ -823,7 +823,7 @@ Thin air, cold, and rough roads put extra load on the motorcycle. Service it bef
 - Fuel-injected engines adjust the mixture automatically using sensors, but still lose power at altitude.
 
 :::info
-In both cases, expect less power as you climb. See [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+In both cases, expect less power as you climb. See [How altitude affects your body and engine](https://asheet23.github.io/portfolio/docs/concepts/how-altitude-affects-your-body-and-engine.md).
 :::
 
 ### Pack the kit
@@ -846,7 +846,7 @@ The motorcycle is serviced, you know how its engine responds to altitude, and yo
 
 ### Next step
 
-[Ride at altitude](ride-at-altitude.md)
+[Ride at altitude](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/ride-at-altitude.md)
 
 ---
 
@@ -856,7 +856,7 @@ Thin air, cold, and unpredictable surfaces change how you should ride. Ride at a
 
 ### Before you begin
 
-- Your motorcycle is prepared. See [Prepare your motorcycle](prepare-your-motorcycle.md).
+- Your motorcycle is prepared. See [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md).
 - You have checked the weather and road status for the day.
 
 ### Start and pace the day
@@ -890,13 +890,13 @@ You are riding within your limits and the motorcycle's reduced performance, and 
 
 ### Next step
 
-If something goes wrong, see [Troubleshooting](troubleshooting.md).
+If something goes wrong, see [Troubleshooting](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/troubleshooting.md).
 
 ---
 
 ## Troubleshooting
 
-Use this topic when something goes wrong on the road. For rider symptoms such as headache or confusion, see [Acclimatize](acclimatize.md) first.
+Use this topic when something goes wrong on the road. For rider symptoms such as headache or confusion, see [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md) first.
 
 ### Motorcycle problems
 
@@ -916,7 +916,7 @@ Use this topic when something goes wrong on the road. For rider symptoms such as
 | --- | --- |
 | Headache and tiredness | Rest, drink water, and don't go higher. |
 | Symptoms get worse | Descend. |
-| Confusion, loss of balance, or breathlessness at rest | Descend immediately and get medical help. See [Acclimatize](acclimatize.md). |
+| Confusion, loss of balance, or breathlessness at rest | Descend immediately and get medical help. See [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md). |
 
 ### Get help
 
@@ -936,20 +936,20 @@ All sample content here is original and written for this portfolio. It doesn't u
 
 | Sample | What it shows |
 | --- | --- |
-| [High-Altitude Riding Guide](guides/high-altitude-riding/index.md) | A task-based guide with prerequisites, steps, warnings, and troubleshooting, written on a topic I know from experience. |
-| [Concepts](concepts/how-altitude-affects-your-body-and-engine.md) | A concept page that explains the "why" behind the guide. |
-| [Trip Planner API](api/index.md) | A fictional REST API with authentication, an OpenAPI reference, release notes, and a migration guide. |
+| [High-Altitude Riding Guide](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding.md) | A task-based guide with prerequisites, steps, warnings, and troubleshooting, written on a topic I know from experience. |
+| [Concepts](https://asheet23.github.io/portfolio/docs/concepts/how-altitude-affects-your-body-and-engine.md) | A concept page that explains the "why" behind the guide. |
+| [Trip Planner API](https://asheet23.github.io/portfolio/docs/api.md) | A fictional REST API with authentication, an OpenAPI reference, release notes, and a migration guide. |
 | [Generated API reference](api-reference/trip-planner-api.info.mdx) | Endpoint pages and schemas generated from the OpenAPI file, with request and response examples. |
-| [Case study: onboarding](case-studies/consolidate-getting-started.md) | A before-and-after look at consolidating overlapping onboarding pages into one. |
-| [Case study: docs build and deployment](case-studies/docs-build-and-deployment.md) | How this site's content moves through CI, Vale, search indexing, and GitHub Pages publishing. |
-| [Case study: AI-assisted workflow](case-studies/ai-assisted-documentation-workflow.md) | A human-reviewed workflow for using AI to analyze source material and prepare drafts. |
-| [Case study: search records](case-studies/documentation-search-automation.md) | How a Node.js indexer turns Markdown sections into Algolia search records. |
-| [Case study: migration guide tooling](case-studies/documentation-tooling.md) | How shared MDX partials and source-specific screenshots keep migration guides consistent. |
-| [Reusing content in MDX](work-samples/mdx-content-reuse.mdx) | A small example that shares review steps across pages while keeping provider-specific context. |
-| [Glossary](reference/glossary.md) | A glossary generated by a script from terms used across the docs. |
-| [Docs tooling](reference/tooling.md) | The automation behind this site: glossary scripts, Algolia indexing with dev and production indexes, Vale linting, and CI. |
-| [Documentation standards](reference/documentation-standards.md) | The writing, API, accessibility, and maintenance standards used for these samples. |
-| [Work samples](work-samples.md) | Links to the public documentation sets I work on professionally. |
+| [Case study: onboarding](https://asheet23.github.io/portfolio/docs/case-studies/consolidate-getting-started.md) | A before-and-after look at consolidating overlapping onboarding pages into one. |
+| [Case study: docs build and deployment](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md) | How this site's content moves through CI, Vale, search indexing, and GitHub Pages publishing. |
+| [Case study: AI-assisted workflow](https://asheet23.github.io/portfolio/docs/case-studies/ai-assisted-documentation-workflow.md) | A human-reviewed workflow for using AI to analyze source material and prepare drafts. |
+| [Case study: search records](https://asheet23.github.io/portfolio/docs/case-studies/documentation-search-automation.md) | How a Node.js indexer turns Markdown sections into Algolia search records. |
+| [Case study: migration guide tooling](https://asheet23.github.io/portfolio/docs/case-studies/documentation-tooling.md) | How shared MDX partials and source-specific screenshots keep migration guides consistent. |
+| [Reusing content in MDX](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md) | A small example that shares review steps across pages while keeping provider-specific context. |
+| [Glossary](https://asheet23.github.io/portfolio/docs/reference/glossary.md) | A glossary generated by a script from terms used across the docs. |
+| [Docs tooling](https://asheet23.github.io/portfolio/docs/reference/tooling.md) | The automation behind this site: glossary scripts, Algolia indexing with dev and production indexes, Vale linting, and CI. |
+| [Documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md) | The writing, API, accessibility, and maintenance standards used for these samples. |
+| [Work samples](https://asheet23.github.io/portfolio/docs/work-samples.md) | Links to the public documentation sets I work on professionally. |
 
 ### Skills demonstrated
 
@@ -1074,8 +1074,8 @@ This site is built with docs-as-code practices: content is Markdown in Git, and 
 
 Some pages are MDX files (`.mdx`) that embed React components:
 
-- `AltitudeChecker` is an interactive planner on [Plan your trip](../guides/high-altitude-riding/plan-your-trip.mdx). It flags nights where the sleeping altitude rises too fast.
-- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](../api/reference.mdx).
+- `AltitudeChecker` is an interactive planner on [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md). It flags nights where the sleeping altitude rises too fast.
+- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md).
 
 ### Generated API reference
 
@@ -1087,7 +1087,7 @@ The `docusaurus-plugin-llms` plugin generates `llms.txt` and `llms-full.txt` in 
 
 ### Glossary pipeline
 
-Three scripts keep the [glossary](glossary.md) in sync with the content.
+Three scripts keep the [glossary](https://asheet23.github.io/portfolio/docs/reference/glossary.md) in sync with the content.
 
 | Script | What it does |
 | --- | --- |
@@ -1136,7 +1136,7 @@ npm run lint:docs
 - **Pull requests:** build the site, run Vale, and update the dev search index when the Algolia configuration and required secrets are available.
 - **Pushes to `main`:** build the site, update the production search index when configured, and publish the build to the `gh-pages` branch for GitHub Pages.
 
-See the [docs build and deployment case study](../case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](documentation-standards.md) for the contribution checklist.
+See the [docs build and deployment case study](https://asheet23.github.io/portfolio/docs/case-studies/docs-build-and-deployment.md) for the workflow decisions and trade-offs, and the [documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md) for the contribution checklist.
 
 ---
 
@@ -1211,7 +1211,7 @@ This page combines a neutral portfolio sample with links to public professional 
 
 ### Portfolio sample
 
-- [MDX content reuse](work-samples/mdx-content-reuse.mdx): A neutral example of sharing migration steps while keeping provider-specific content separate.
+- [MDX content reuse](https://asheet23.github.io/portfolio/docs/work-samples/mdx-content-reuse.md): A neutral example of sharing migration steps while keeping provider-specific content separate.
 
 ### Professional documentation
 

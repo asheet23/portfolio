@@ -8,7 +8,7 @@ As you climb, the air pressure drops. The proportion of oxygen in the air stays 
 
 With less oxygen available, your body increases your breathing rate and heart rate. Over days, it makes other changes, such as producing more red blood cells. This process is **acclimatization**.
 
-If you climb faster than your body can adjust, you can develop **acute mountain sickness** (AMS). Rapid ascent is the main risk factor, which is why [the guide](../guides/high-altitude-riding/acclimatize.md) focuses on gradual gains in sleeping altitude.
+If you climb faster than your body can adjust, you can develop **acute mountain sickness** (AMS). Rapid ascent is the main risk factor, which is why [the guide](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md) focuses on gradual gains in sleeping altitude.
 
 ## What happens to the engine
 
@@ -27,5 +27,5 @@ An internal combustion engine needs air and fuel in the right ratio. At altitude
 
 ## Related topics
 
-- [Acclimatize](../guides/high-altitude-riding/acclimatize.md)
-- [Prepare your motorcycle](../guides/high-altitude-riding/prepare-your-motorcycle.md)
+- [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md)
+- [Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md)

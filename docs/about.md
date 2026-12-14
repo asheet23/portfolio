@@ -16,7 +16,7 @@ I work across the full documentation lifecycle: learning how a product works, or
 
 ## Professional work
 
-See [professional work samples](work-samples.md) for published documentation for BuildNinja and kenzoAI.
+See [professional work samples](https://asheet23.github.io/portfolio/docs/work-samples.md) for published documentation for BuildNinja and kenzoAI.
 
 The examples elsewhere in this portfolio use fictional products and original content. They don't reproduce employer documentation, code, or confidential information.
 

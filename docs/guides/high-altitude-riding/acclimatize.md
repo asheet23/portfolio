@@ -6,7 +6,7 @@
 
 ## Before you begin
 
-- You have a day-by-day plan from [Plan your trip](plan-your-trip.mdx).
+- You have a day-by-day plan from [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md).
 - You have talked to a doctor about your health and any medicines.
 
 ## Ascend gradually
@@ -51,4 +51,4 @@ You are acclimatizing gradually, and you and your group know the warning signs a
 
 ## Next step
 
-[Prepare your motorcycle](prepare-your-motorcycle.md)
+[Prepare your motorcycle](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/prepare-your-motorcycle.md)

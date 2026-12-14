@@ -39,4 +39,4 @@ You have a day-by-day plan with altitudes, rest days, fuel stops, and a spare da
 
 ## Next step
 
-[Acclimatize](acclimatize.md)
+[Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md)

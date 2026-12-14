@@ -40,5 +40,5 @@ Both errors return a JSON body with a `code` and a `message`, for example:
 ```
 
 :::warning
-API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](migrate-v1-to-v2.md).
+API v1 accepted the key as a query parameter. v2 doesn't. See [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md).
 :::

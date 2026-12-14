@@ -75,7 +75,7 @@ The workflow connects content design with the engineering steps that maintain a 
 
 ## Explore the implementation
 
-- [Docs tooling](../reference/tooling.md)
-- [Documentation standards](../reference/documentation-standards.md)
+- [Docs tooling](https://asheet23.github.io/portfolio/docs/reference/tooling.md)
+- [Documentation standards](https://asheet23.github.io/portfolio/docs/reference/documentation-standards.md)
 - [CI workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/ci.yml)
 - [Deployment workflow](https://github.com/asheet23/portfolio/blob/main/.github/workflows/deploy.yml)

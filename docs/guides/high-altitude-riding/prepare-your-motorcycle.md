@@ -24,7 +24,7 @@ Thin air, cold, and rough roads put extra load on the motorcycle. Service it bef
 - Fuel-injected engines adjust the mixture automatically using sensors, but still lose power at altitude.
 
 :::info
-In both cases, expect less power as you climb. See [How altitude affects your body and engine](../../concepts/how-altitude-affects-your-body-and-engine.md).
+In both cases, expect less power as you climb. See [How altitude affects your body and engine](https://asheet23.github.io/portfolio/docs/concepts/how-altitude-affects-your-body-and-engine.md).
 :::
 
 ## Pack the kit
@@ -47,4 +47,4 @@ The motorcycle is serviced, you know how its engine responds to altitude, and yo
 
 ## Next step
 
-[Ride at altitude](ride-at-altitude.md)
+[Ride at altitude](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/ride-at-altitude.md)

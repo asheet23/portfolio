@@ -2,7 +2,7 @@
 
 > Diagnose and fix common motorcycle and rider problems during high-altitude trips.
 
-Use this topic when something goes wrong on the road. For rider symptoms such as headache or confusion, see [Acclimatize](acclimatize.md) first.
+Use this topic when something goes wrong on the road. For rider symptoms such as headache or confusion, see [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md) first.
 
 ## Motorcycle problems
 
@@ -22,7 +22,7 @@ Use this topic when something goes wrong on the road. For rider symptoms such as
 | --- | --- |
 | Headache and tiredness | Rest, drink water, and don't go higher. |
 | Symptoms get worse | Descend. |
-| Confusion, loss of balance, or breathlessness at rest | Descend immediately and get medical help. See [Acclimatize](acclimatize.md). |
+| Confusion, loss of balance, or breathlessness at rest | Descend immediately and get medical help. See [Acclimatize](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/acclimatize.md). |
 
 ## Get help
 
