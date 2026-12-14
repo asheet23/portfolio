@@ -18,7 +18,7 @@ The repository keeps the content and publishing configuration together:
 
 | Part | Responsibility |
 | --- | --- |
-| Markdown and MDX in `docs/` | Store the guides, API sample, case studies, and reference pages as reviewable source. |
+| Markdown and MDX in `docs/` | Store the guides, the hand-written API sample, case studies, and reference pages as reviewable source. The generated API reference is built from the OpenAPI file and committed to `docs/api-reference/`. |
 | Docusaurus | Generate the website. The build also regenerates the glossary. |
 | GitHub Actions | Run the build and documentation checks for pull requests and pushes to `main`. |
 | Vale | Check documentation against the Microsoft style package and the portfolio's custom rules. |

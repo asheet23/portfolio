@@ -1,6 +1,10 @@
-# API reference
+# API reference (hand-written)
 
-> Endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors.
+> Hand-written endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors.
+
+:::info Two versions of the reference
+I wrote this page by hand to show how I explain endpoints in prose. The [reference generated from the OpenAPI file](../api-reference/trip-planner-api.info.mdx) is produced by a plugin from the same specification and shows the request and response schemas for each endpoint.
+:::
 
 The full machine-readable definition is in the OpenAPI file.
 

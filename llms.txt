@@ -10,7 +10,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Authentication](https://asheet23.github.io/portfolio/docs/api/authentication.md): Authenticate requests to the fictional Trip Planner API with an API key sent in the X-API-Key header.
 - [Trip Planner API (sample)](https://asheet23.github.io/portfolio/docs/api.md): Overview and quick start for the fictional Trip Planner API used to demonstrate practical REST API documentation.
 - [Migrate from v1 to v2](https://asheet23.github.io/portfolio/docs/api/migrate-v1-to-v2.md): Step-by-step guide to update your integration from Trip Planner API v1 to v2.
-- [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md): Endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors.
+- [API reference (hand-written)](https://asheet23.github.io/portfolio/docs/api/reference.md): Hand-written endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors.
 - [Release notes](https://asheet23.github.io/portfolio/docs/api/release-notes.md): Release notes for the Trip Planner API.
 - [AI-assisted documentation workflow](https://asheet23.github.io/portfolio/docs/case-studies/ai-assisted-documentation-workflow.md): A human-reviewed workflow for using AI to analyze source material and prepare documentation drafts.
 - [Case study - Consolidating onboarding pages](https://asheet23.github.io/portfolio/docs/case-studies/consolidate-getting-started.md): A before-and-after case study of merging three overlapping onboarding pages into one task-based Getting Started page.

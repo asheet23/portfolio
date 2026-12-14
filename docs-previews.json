@@ -16,8 +16,8 @@
     "excerpt": "Step-by-step guide to update your integration from Trip Planner API v1 to v2."
   },
   "/docs/api/reference": {
-    "title": "API reference",
-    "excerpt": "Endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors."
+    "title": "API reference (hand-written)",
+    "excerpt": "Hand-written endpoint reference for the fictional Trip Planner API v2, including parameters, request bodies, responses, and errors."
   },
   "/docs/api/release-notes": {
     "title": "Release notes",

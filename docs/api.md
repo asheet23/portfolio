@@ -14,6 +14,13 @@ The Trip Planner API lets you create motorcycle trips and check whether the plan
 - List trips with cursor-based pagination.
 - Get an altitude profile that flags nights where the gain is above the API's recommended limit.
 
+## Hand-written and generated references
+
+This sample includes two references to the same API:
+
+- The [hand-written API reference](https://asheet23.github.io/portfolio/docs/api/reference.md) explains each endpoint in prose, with examples I wrote.
+- The [reference generated from OpenAPI](../api-reference/trip-planner-api.info.mdx) is produced by a plugin from the same specification file.
+
 ## Base URL and authentication
 
 All endpoints use this base URL:

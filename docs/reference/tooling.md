@@ -20,15 +20,17 @@ This site is built with docs-as-code practices: content is Markdown in Git, and 
 Some pages are MDX files (`.mdx`) that embed React components:
 
 - `AltitudeChecker` is an interactive planner on [Plan your trip](https://asheet23.github.io/portfolio/docs/guides/high-altitude-riding/plan-your-trip.md). It flags nights where the sleeping altitude rises too fast.
-- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [API reference](https://asheet23.github.io/portfolio/docs/api/reference.md).
+- `StaticLink` links to files in the `static` folder and respects the site's base URL, for example in the [hand-written API reference](https://asheet23.github.io/portfolio/docs/api/reference.md).
 
 ## Generated API reference
+
+The portfolio has two references for the Trip Planner API. The [hand-written API reference](https://asheet23.github.io/portfolio/docs/api/reference.md) explains each endpoint in prose. The [API reference generated from OpenAPI](../api-reference/trip-planner-api.info.mdx) is produced by a plugin.
 
 `static/openapi/trip-planner.yaml` is the source for the generated API pages in `docs/api-reference`. After changing the specification, run `npm run api:generate` to clear and regenerate those pages. Don't edit generated pages directly; update the OpenAPI file instead. The API is fictional, so the generated reference hides the request-send control.
 
 ## LLM-readable documentation
 
-The `docusaurus-plugin-llms` plugin generates `llms.txt` and `llms-full.txt` in the site output during a production build. The files are assembled from the published docs and include the generated API reference. Individual Markdown copies aren't generated because the portfolio already publishes its docs as web pages.
+The `docusaurus-plugin-llms` plugin generates `llms.txt` and `llms-full.txt` in the site output during a production build, along with a Markdown copy of each page. Pages that have a Markdown copy show a menu to view or copy it. The generated API reference is excluded because its Markdown contains only components. The hand-written API reference and the OpenAPI file cover the same content.
 
 ## Glossary pipeline
 
