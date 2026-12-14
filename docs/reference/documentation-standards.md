@@ -26,8 +26,8 @@ These standards describe how I plan and maintain the original documentation samp
 
 ## API and code examples
 
-- Treat the OpenAPI file as the schema reference for the fictional Trip Planner API.
-- Keep endpoint paths, parameter names, status codes, request and response fields, and examples aligned between the OpenAPI file and the guide pages.
+- Treat the OpenAPI file as the schema reference for the fictional Trip Planner API. The generated API pages come from it, and the hand-written API reference is maintained separately.
+- Keep endpoint paths, parameter names, status codes, request and response fields, and examples aligned between the OpenAPI file, the hand-written reference, and the guide pages.
 - Include authentication and realistic success and error responses where they help the reader use the endpoint.
 - Mark fictional products, URLs, and credentials clearly. Never include working credentials or private product details.
 - Use code fences with a language label. Keep examples complete enough to understand, and use placeholders or environment variables for credentials.
@@ -42,7 +42,7 @@ These standards describe how I plan and maintain the original documentation samp
 
 ## Maintenance
 
-- Update related pages and the OpenAPI definition in the same change when a documented contract changes.
+- Update related pages and the OpenAPI definition in the same change when a documented contract changes, then regenerate the API pages with `npm run api:generate`.
 - Keep navigation and sidebar entries in sync with new or moved pages.
 - Run the build and documentation lint before submitting a change.
 - Review automated findings in context; the Vale configuration is advisory in CI today.

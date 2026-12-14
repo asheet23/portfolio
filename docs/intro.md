@@ -16,8 +16,8 @@ All sample content here is original and written for this portfolio. It doesn't u
 | --- | --- |
 | [High-Altitude Riding Guide](guides/high-altitude-riding/index.md) | A task-based guide with prerequisites, steps, warnings, and troubleshooting, written on a topic I know from experience. |
 | [Concepts](concepts/how-altitude-affects-your-body-and-engine.md) | A concept page that explains the "why" behind the guide. |
-| [Trip Planner API](api/index.md) | A fictional REST API with authentication, an OpenAPI reference, release notes, and a migration guide. |
-| [Generated API reference](api-reference/trip-planner-api.info.mdx) | Endpoint pages and schemas generated from the OpenAPI file, with request and response examples. |
+| [Trip Planner API (hand-written)](api/index.md) | A fictional REST API with authentication, a hand-written endpoint reference, release notes, and a migration guide. |
+| [API reference (generated from OpenAPI)](api-reference/trip-planner-api.info.mdx) | Endpoint pages and schemas that a plugin generates from the same OpenAPI file, with request and response examples. |
 | [Case study: onboarding](case-studies/consolidate-getting-started.md) | A before-and-after look at consolidating overlapping onboarding pages into one. |
 | [Case study: docs build and deployment](case-studies/docs-build-and-deployment.md) | How this site's content moves through CI, Vale, search indexing, and GitHub Pages publishing. |
 | [Case study: AI-assisted workflow](case-studies/ai-assisted-documentation-workflow.md) | A human-reviewed workflow for using AI to analyze source material and prepare drafts. |

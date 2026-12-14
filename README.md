@@ -12,11 +12,13 @@ All content is original and written for this portfolio. It contains no employer 
 | --- | --- |
 | `docs/guides/high-altitude-riding/` | A task-based guide for planning and riding a motorcycle at high altitude |
 | `docs/concepts/` | A concept page explaining how altitude affects the rider and the engine |
-| `docs/api/` and `static/openapi/` | A fictional Trip Planner API, including authentication, API reference, release notes, migration guide, and OpenAPI file |
-| `docs/case-studies/` | Case studies on onboarding information architecture and the site's CI/CD workflow |
+| `docs/api/` and `static/openapi/` | A fictional Trip Planner API with hand-written authentication, endpoint reference, release notes, and migration guide, plus the OpenAPI file |
+| `docs/api-reference/` | API reference generated from the OpenAPI file by a plugin (don't edit by hand; run `npm run api:generate`) |
+| `docs/case-studies/` | Case studies on onboarding, the CI/CD workflow, AI-assisted documentation, search automation, and migration guide tooling |
+| `docs/work-samples/` | An MDX content-reuse sample |
 | `docs/reference/documentation-standards.md`, `CONTRIBUTING.md` | Writing standards and the docs-as-code contribution checklist |
 | `docs/reference/` | The generated glossary and a page describing the documentation tooling |
-| `src/components/` | React components used in MDX pages (an altitude checker and a base-URL-aware static link) |
+| `src/components/`, `src/clientModules/`, `src/theme/` | React components and browser scripts: altitude checker, base-URL-aware link, feedback widget, Markdown menu, link previews, and image viewer |
 | `scripts/` | Glossary pipeline and Algolia indexing scripts (Node.js) |
 | `.vale.ini`, `styles/` | Vale linting configuration and custom rules |
 | `.github/workflows/` | GitHub Actions workflows for CI and deployment |
