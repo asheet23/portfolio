@@ -208,7 +208,8 @@
 @media (max-width: 600px) {
   .widget {
     top: auto;
-    right: 0.75rem;
+    right: auto;
+    left: 0.75rem;
     bottom: 0.75rem;
     transform: none;
   }
@@ -229,7 +230,8 @@
 
   .panel {
     top: auto;
-    right: 0;
+    right: auto;
+    left: 0;
     bottom: calc(100% + 0.75rem);
     width: calc(100vw - 1.5rem);
     transform: none;

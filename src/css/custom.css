@@ -29,7 +29,8 @@
   display: none;
 }
 
-.navbar__link.portfolioSocialLink::before {
+.navbar__link.portfolioSocialLink::before,
+.menu__link.portfolioSocialLink::before {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
@@ -60,6 +61,12 @@
 
 .menu__link.portfolioSocialLink::before {
   flex: 0 0 1.25rem;
+}
+
+@media (max-width: 996px) {
+  .navbar__items--right > .portfolioSocialLink {
+    display: none;
+  }
 }
 
 /* Internal documentation link previews */
